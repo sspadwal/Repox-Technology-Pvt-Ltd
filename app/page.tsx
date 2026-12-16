@@ -449,7 +449,7 @@ export default function Home() {
                       href="tel:+917744821702"
                       className="mt-1 inline-block break-all text-[15px] font-medium text-slate-700 hover:text-blue-700"
                     >
-                      +91 77448 21702
+                      +91 7066266165
                     </a>
                   </div>
                 </div>
