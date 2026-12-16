@@ -16,6 +16,9 @@ import Container from "./components/ui/Container";
 import ContactForm from "./components/ui/ContactForm";
 import ScrollReveal from "./components/ui/ScrollReveal";
 
+const heroImageBlurDataUrl =
+  "data:image/webp;base64,UklGRpoAAABXRUJQVlA4WAoAAAAQAAAACQAABgAAQUxQSDoAAAART6A0ABI2TaPjSJokGRGB7eeNbCiKJKkZ0h8cBC0IQUUykBwcgvEQ0f/ky5DkEde7ps4uzpfeFBAAVlA4IDoAAADQAQCdASoKAAcABIByJaACdAC89p9qAAD+zDLus2oCDso8HY+4SH51mCgiknc9Pp5VSofgeVBK00gA";
+
 const services = [
   {
     id: "cloud-solutions",
@@ -187,6 +190,8 @@ export default function Home() {
                 fill
                 preload
                 fetchPriority="high"
+                placeholder="blur"
+                blurDataURL={heroImageBlurDataUrl}
                 sizes="(min-width: 1024px) 52vw, (min-width: 768px) 460px, 100vw"
                 className="scale-110 object-contain drop-shadow-[0_24px_28px_rgba(29,78,216,0.22)]"
               />
