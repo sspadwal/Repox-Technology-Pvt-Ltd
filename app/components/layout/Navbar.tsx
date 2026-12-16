@@ -44,11 +44,13 @@ export default function Navbar() {
             className="inline-flex"
           >
             <Image
-              src="/REPOX_logo.svg"
+              src="/REPOX_logo.webp"
               alt=""
-              width={2048}
-              height={1024}
+              width={512}
+              height={256}
               className="h-20 w-auto"
+              loading="eager"
+              fetchPriority="high"
             />
           </Link>
 

@@ -182,10 +182,11 @@ export default function Home() {
 
             <div className="relative mx-auto mt-8 hidden aspect-[1.15] w-full max-w-[460px] items-center justify-center md:flex lg:ml-auto lg:mt-0 lg:max-w-[680px]">
               <Image
-                src="/hero_image.png"
+                src="/hero_image.webp"
                 alt="Repox technology illustration featuring cloud security, global connectivity, and data infrastructure"
                 fill
-                loading="eager"
+                preload
+                fetchPriority="high"
                 sizes="(min-width: 1024px) 52vw, (min-width: 768px) 460px, 100vw"
                 className="scale-110 object-contain drop-shadow-[0_24px_28px_rgba(29,78,216,0.22)]"
               />
