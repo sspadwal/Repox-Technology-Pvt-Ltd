@@ -167,7 +167,7 @@ export default function Footer() {
                     className="shrink-0 text-blue-400"
                     size={17}
                   />
-                  <span>+91 77448 21702</span>
+                  <span>+91 7066266165</span>
                 </a>
               </li>
               <li className="flex items-start justify-center gap-3 text-left leading-6 sm:justify-start">

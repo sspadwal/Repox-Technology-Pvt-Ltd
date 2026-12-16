@@ -446,7 +446,7 @@ export default function Home() {
                       Mobile
                     </p>
                     <a
-                      href="tel:+917744821702"
+                      href="tel:+917066266165"
                       className="mt-1 inline-block break-all text-[15px] font-medium text-slate-700 hover:text-blue-700"
                     >
                       +91 7066266165
