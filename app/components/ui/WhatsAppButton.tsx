@@ -1,12 +1,12 @@
 export default function WhatsAppButton() {
   return (
     <a
-      href="https://wa.me/917744821702"
+      href="https://wa.me/917066266165"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Repox Technology on WhatsApp"
       title="Chat with us on WhatsApp"
-      className="fixed bottom-6 right-6 z-40 hidden size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-green-900/25 transition-transform hover:scale-105 hover:bg-[#1ebe5d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700 lg:flex"
+      className="fixed bottom-4 right-4 z-40 flex size-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-green-900/25 transition-transform hover:scale-105 hover:bg-[#1ebe5d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700 sm:bottom-6 sm:right-6 sm:size-14"
     >
       <svg
         aria-hidden="true"

@@ -38,7 +38,7 @@ export default function ContactForm() {
     <form className="mt-7 space-y-4" onSubmit={handleSubmit}>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="text-sm font-semibold text-slate-800">Name</span>
+          <span className="text-sm font-semibold text-[#e2e8f5]">Name</span>
           <input
             autoComplete="name"
             className="mt-1.5 w-full rounded-xl border border-blue-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
@@ -48,7 +48,7 @@ export default function ContactForm() {
         </label>
 
         <label className="block">
-          <span className="text-sm font-semibold text-slate-800">Email</span>
+          <span className="text-sm font-semibold text-[#e2e8f5]">Email</span>
           <input
             autoComplete="email"
             className="mt-1.5 w-full rounded-xl border border-blue-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
@@ -60,7 +60,7 @@ export default function ContactForm() {
       </div>
 
       <label className="block">
-        <span className="text-sm font-semibold text-slate-800">Message</span>
+        <span className="text-sm font-semibold text-[#e2e8f5]">Message</span>
         <textarea
           className="mt-1.5 w-full resize-y rounded-xl border border-blue-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
           name="message"
@@ -76,12 +76,12 @@ export default function ContactForm() {
       )}
 
       <button
-        className="inline-flex items-center justify-center rounded-full bg-blue-700 px-6 py-3.5 text-sm font-semibold text-white hover:bg-blue-800"
+        className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] px-6 py-3.5 text-sm font-semibold text-white shadow-sm shadow-blue-900/20 transition-all hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e6fea]"
         type="submit"
       >
         Continue to email
       </button>
-      <p className="text-xs leading-5 text-slate-600">
+      <p className="text-xs leading-5 text-[#c3d0ec]">
         This opens your email app with your message ready to send.
       </p>
     </form>

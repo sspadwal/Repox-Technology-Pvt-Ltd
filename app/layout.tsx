@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
+import { Inter, Sora } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import SmoothScroll from "./components/layout/SmoothScroll";
 import WhatsAppButton from "./components/ui/WhatsAppButton";
 
-const roboto = Roboto({
-  weight: ["400", "500", "700", "900"],
+const inter = Inter({
+  weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
-  variable: "--font-roboto",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const sora = Sora({
+  weight: ["600", "700", "800"],
+  subsets: ["latin"],
+  variable: "--font-sora",
   display: "swap",
 });
 
@@ -20,7 +27,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${roboto.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${sora.variable} h-full antialiased`}
+    >
       <body className="flex min-h-full flex-col">
         <SmoothScroll>
           <Navbar />

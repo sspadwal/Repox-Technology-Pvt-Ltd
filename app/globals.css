@@ -8,13 +8,16 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0f172a;
-
-  --primary: #0b1f3a;
-  --secondary: #2563eb;
-  --accent: #06b6d4;
-
-  --muted: #64748b;
+  --foreground: #0b1b3d;
+  --ink: #071330;
+  --primary: #0b1b3d;
+  --deep: #0f2a6b;
+  --secondary: #1e6fea;
+  --sky: #3b9bff;
+  --accent: #22d3ee;
+  --muted: #5b6472;
+  --soft: #f4f7fd;
+  --line: #e3e8f2;
 }
 /* 
 html {
@@ -43,7 +46,48 @@ img {
 } */
 
 body {
-  font-family: var(--font-roboto), sans-serif;
+  font-family: var(--font-inter), system-ui, Arial, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-sora), var(--font-inter), sans-serif;
+}
+
+.site-navbar {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(1.6) blur(14px);
+}
+
+.hero-background {
+  background:
+    radial-gradient(
+      1200px 600px at 80% -10%,
+      #1b3f99 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at 0% 110%,
+      #0d3a7a 0%,
+      transparent 60%
+    ),
+    var(--ink);
+}
+
+.hero-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    var(--ink) 0%,
+    rgba(7, 19, 48, 0.85) 38%,
+    rgba(7, 19, 48, 0.1) 75%
+  );
+  pointer-events: none;
 }
 
 html {
