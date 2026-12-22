@@ -999,7 +999,7 @@ export default function Home() {
       <section className="relative isolate overflow-hidden py-20 text-center text-white sm:py-24 lg:py-28">
         <div aria-hidden="true" className="absolute inset-0 -z-10">
           <Image
-            src="/get_started.jfif"
+            src="/get_started.jpg"
             alt=""
             fill
             sizes="100vw"
