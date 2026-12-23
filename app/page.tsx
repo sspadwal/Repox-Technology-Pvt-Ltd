@@ -34,95 +34,23 @@ import {
 import Container from "./components/ui/Container";
 import ContactForm from "./components/ui/ContactForm";
 import ScrollReveal from "./components/ui/ScrollReveal";
+import { servicesData, type ServiceIconName } from "./data/services";
+import type { LucideIcon } from "lucide-react";
 
-const services = [
-  {
-    id: "cloud-solutions",
-    title: "Cloud Solutions",
-    description:
-      "Move and manage workloads in secure cloud environments built to scale with your business.",
-    icon: "/services/cloud.svg",
-  },
-  {
-    id: "cyber-security",
-    title: "Cyber Security",
-    description:
-      "Strengthen your defenses with practical security planning, monitoring, and protection for business data.",
-    icon: "/services/cyber-security.svg",
-  },
-  {
-    id: "it-consulting",
-    title: "IT Consulting",
-    description:
-      "Get expert guidance to plan technology investments, improve systems, and reach business goals.",
-    icon: "/services/it-consulting.svg",
-  },
-  {
-    id: "digital-transformation",
-    title: "Digital Transformation",
-    description:
-      "Modernize daily operations with connected tools, streamlined processes, and better digital experiences.",
-    icon: "/services/digital-transformation.svg",
-  },
-  {
-    id: "innovative-solutions",
-    title: "Innovative Solutions",
-    description:
-      "Turn new ideas into practical technology solutions that solve challenges and unlock opportunities.",
-    icon: "/services/innovative-solutions.svg",
-  },
-  {
-    id: "managed-it-services",
-    title: "Managed IT Services",
-    description:
-      "Keep technology running smoothly with ongoing support, maintenance, and proactive care.",
-    icon: "/services/managed-it.svg",
-  },
-];
+const serviceIconMap: Record<ServiceIconName, LucideIcon> = {
+  Building2,
+  Compass,
+  Cpu,
+  GraduationCap,
+  ShieldCheck,
+  Users,
+  Layers,
+};
 
-const whatWeDoServices = [
-  {
-    title: "GCC & Outsourcing",
-    description:
-      "Set up, run, and scale your own Global Capability Centre without the guesswork.",
-    icon: Building2,
-  },
-  {
-    title: "Strategy & Consulting",
-    description:
-      "Turning business goals into a technology roadmap you can actually execute.",
-    icon: Compass,
-  },
-  {
-    title: "AI Automation & Data",
-    description: "Automation and AI built for real workflows, not demos.",
-    icon: Cpu,
-  },
-  {
-    title: "Education & Training",
-    description:
-      "Structured learning programs that build technology and security capability in-house.",
-    icon: GraduationCap,
-  },
-  {
-    title: "Cyber Security",
-    description:
-      "Practical security that reduces risk without slowing your business down.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Talent & Augmentation",
-    description:
-      "On-demand engineering and consulting talent that plugs straight into your team.",
-    icon: Users,
-  },
-  {
-    title: "Technology Solutions",
-    description:
-      "Implementation and support across the platforms your business already runs on.",
-    icon: Layers,
-  },
-];
+const whatWeDoServices = servicesData.map((service) => ({
+  ...service,
+  icon: serviceIconMap[service.iconName],
+}));
 
 const reasons = [
   {
@@ -147,7 +75,7 @@ const reasons = [
   },
   {
     title: "Engagement models that flex",
-    description: "Project, retainer, or embedded team - your call.",
+    description: "Project, retainer, or embedded team — your call.",
     icon: SlidersHorizontal,
   },
 ];
@@ -217,24 +145,28 @@ const aboutHighlights = [
 
 const processSteps = [
   {
+    number: "01",
     title: "Understand",
     description:
-      "Start with your goals, constraints and existing systems - not a template.",
+      "Start with your goals, constraints and existing systems — not a template.",
     icon: Search,
   },
   {
+    number: "02",
     title: "Architect",
     description:
       "Design the technology, security, and people plan together, not in silos.",
     icon: ClipboardCheck,
   },
   {
+    number: "03",
     title: "Build",
     description:
       "Deliver with global teams and frameworks that have shipped before.",
     icon: CloudUpload,
   },
   {
+    number: "04",
     title: "Scale",
     description: "Hand off to a managed model that grows as you do.",
     icon: Headset,
@@ -292,16 +224,17 @@ const industries = [
   },
 ];
 
-const clientMarkets = [
-  { city: "Dubai", country: "United Arab Emirates" },
-  { city: "Australia", country: "Australia" },
-  { city: "United Kingdom", country: "United Kingdom" },
+const heroTaglines = [
+  "delivered reliably.",
+  "built to scale.",
+  "secured by design.",
+  "powered by AI.",
 ];
 
 export default function Home() {
   return (
     <main>
-      <section className="hero-background relative flex min-h-0 items-start overflow-hidden pb-10 pt-[110px] text-white max-[560px]:pt-[70px] sm:pb-12 lg:min-h-[calc(100svh-130px)] lg:pb-16">
+      <section className="hero-background relative flex min-h-0 items-center overflow-hidden py-20 text-white sm:py-24 lg:min-h-[calc(100svh-130px)] lg:py-24">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
@@ -311,12 +244,14 @@ export default function Home() {
             alt=""
             width={1000}
             height={460}
+            priority
+            fetchPriority="high"
             sizes="115vw"
-            className="h-auto w-[115%] max-w-[1700px] translate-x-[12%] opacity-90"
+            className="h-auto w-[115%] max-w-[1700px] opacity-90"
           />
         </div>
         <Container className="relative z-10">
-          <div className="relative z-10 max-w-[680px]">
+          <div className="relative z-10 mx-auto flex max-w-[780px] flex-col items-center text-center">
             <div className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/[0.18] bg-white/[0.05] py-2 pl-2 pr-4 text-[13.5px] text-[#cfe0ff]">
               <span className="rounded-full bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] px-2.5 py-1 text-[11px] font-bold tracking-[0.06em] text-white">
                 REPOX
@@ -324,25 +259,31 @@ export default function Home() {
               <span>REPOX Technology Services</span>
             </div>
 
-            <h1 className="text-[clamp(28px,8vw,40px)] font-extrabold leading-[1.15] tracking-[-0.035em] text-white sm:text-[clamp(40px,5.6vw,72px)]">
-              <span className="block whitespace-nowrap">
+            <h1 className="text-[clamp(34px,4.8vw,60px)] font-extrabold leading-[1.15] tracking-[-0.035em] text-white">
+              <span className="block sm:whitespace-nowrap">
                 Global technology,
               </span>
-              <span className="mt-1 block whitespace-nowrap bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-transparent">
-                delivered reliably.
+              <span className="mt-1 grid h-[1.25em] overflow-hidden">
+                {heroTaglines.map((phrase, index) => (
+                  <span
+                    key={phrase}
+                    aria-hidden={index > 0 ? true : undefined}
+                    className="hero-rotating-word col-start-1 row-start-1 block bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text pb-1 text-transparent sm:whitespace-nowrap"
+                    style={{ animationDelay: `${index * 3 - 0.9}s` }}
+                  >
+                    {phrase}
+                  </span>
+                ))}
               </span>
             </h1>
 
-            <p className="mt-6 max-w-[580px] text-[19px] leading-[1.6] text-[#c3d0ec]">
-              <span className="bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text font-semibold text-transparent">
-                REPOX Technology
-              </span>{" "}
-              partners with enterprises and growing businesses to modernise
-              platforms, secure critical systems, and scale delivery teams
-              across time zones.
+            <p className="mx-auto mt-6 max-w-[600px] text-[18px] leading-[1.6] text-[#c3d0ec] sm:text-[19px]">
+              REPOX Technology partners with enterprises and growing businesses
+              to modernise platforms, secure critical systems, and scale
+              delivery teams across time zones.
             </p>
 
-            <div className="mt-8 flex w-full flex-nowrap items-center gap-3 sm:w-auto">
+            <div className="mt-8 flex w-full flex-nowrap items-center justify-center gap-3 sm:w-auto">
               <Link
                 href="/contact"
                 className="group inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] px-4 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-blue-900/30 transition-all hover:-translate-y-0.5 hover:brightness-110 sm:flex-none sm:px-6"
@@ -355,7 +296,7 @@ export default function Home() {
                 /> */}
               </Link>
               <Link
-                href="/services"
+                href="/#what-we-do"
                 className="inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full border border-white/30 bg-white/[0.04] px-4 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white/[0.12] sm:flex-none sm:px-6"
               >
                 Services
@@ -383,7 +324,7 @@ export default function Home() {
                 />
                 Who we are
               </p>
-              <h2 className="mt-5 text-[clamp(30px,3.6vw,46px)] font-bold leading-tight tracking-[-0.04em] text-[#0b1b3d]">
+              <h2 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-[-0.04em] text-[#0b1b3d] sm:text-5xl">
                 Consulting-led,
                 <br />
                 <span className="bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-transparent">
@@ -392,8 +333,8 @@ export default function Home() {
               </h2>
               <p className="mt-6 max-w-[680px] text-base leading-7 text-[#5b6472] sm:text-lg sm:leading-8">
                 REPOX Technology is a global technology services company built
-                around one idea: strategy only matters if it gets delivered.
-                We pair experienced consultants with engineering teams to help
+                around one idea: strategy only matters if it gets delivered. We
+                pair experienced consultants with engineering teams to help
                 organisations modernise their platforms, adopt AI responsibly,
                 harden their security posture, stand up global capability
                 centres, and grow their teams with confidence.
@@ -428,7 +369,7 @@ export default function Home() {
                   alt="Team members collaborating around a table"
                   fill
                   sizes="(min-width: 1024px) 42vw, 100vw"
-                  className="object-cover object-center opacity-80"
+                  className="object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#071330]/85 via-[#071330]/10 to-transparent" />
                 <div className="absolute bottom-6 left-6 max-w-sm rounded-2xl border border-white/15 bg-white/[0.07] p-5 text-white backdrop-blur-md sm:bottom-8 sm:left-8 sm:p-6">
@@ -460,67 +401,61 @@ export default function Home() {
               What we do
               <span className="h-px w-7 bg-gradient-to-r from-[#22d3ee] to-[#1e6fea]" />
             </p>
-            <h2 className="mt-4 text-[clamp(30px,3.6vw,46px)] font-bold leading-tight tracking-[-0.04em]">
+            <h2 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-[-0.04em] sm:text-5xl">
               Services built to be used, not just pitched
             </h2>
             <p className="mt-4 text-base leading-7 text-[#9fb1d6] sm:text-lg">
-              From standing up a delivery centre to defending your systems,
-              each service is designed to plug straight into how you already
-              work.
+              From standing up a delivery centre to defending your systems, each
+              service is designed to plug straight into how you already work.
             </p>
           </ScrollReveal>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {whatWeDoServices.map(
-              ({ title, description, icon: Icon }, index) => {
-                const isWide = index === whatWeDoServices.length - 1;
-
-                return (
-                  <ScrollReveal
-                    key={title}
-                    delay={index * 35}
-                    className={isWide ? "md:col-span-2 lg:col-span-3" : ""}
+              (
+                { slug, title, description, icon: Icon, image, imagePosition },
+                index,
+              ) => (
+                <ScrollReveal key={slug} delay={index * 40} className="h-full">
+                  <Link
+                    id={slug}
+                    href={`/services/${slug}`}
+                    className="group relative flex h-full min-h-[400px] scroll-mt-28 flex-col overflow-hidden rounded-[22px] border border-white/15 bg-[#071330] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/30 motion-reduce:transition-none sm:min-h-[420px]"
                   >
-                    <Link
-                      href="#contact"
-                      className={`group relative flex h-full overflow-hidden rounded-[22px] border border-white/10 bg-gradient-to-br from-white/[0.07] to-white/[0.02] p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#3b9bff]/50 hover:shadow-[0_30px_60px_-30px_rgba(30,111,234,0.7)] sm:p-[30px] ${
-                        isWide
-                          ? "min-h-[190px] flex-col gap-6 md:flex-row md:items-center md:gap-8"
-                          : "min-h-[320px] flex-col"
-                      }`}
-                    >
-                      <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-600/30 to-cyan-300/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                      <span
-                        className={`relative z-10 grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#1e6fea] to-[#22d3ee] text-white shadow-[0_10px_24px_rgba(30,111,234,0.3)] ${
-                          isWide ? "" : "mb-1"
-                        }`}
-                      >
-                        <Icon aria-hidden="true" size={26} strokeWidth={1.8} />
-                      </span>
-                      <div className={`relative z-10 ${isWide ? "flex-1" : ""}`}>
-                        <h3 className="text-xl font-bold leading-7 text-white">
-                          {title}
-                        </h3>
-                        <p className="mt-2 text-[15.5px] leading-6 text-[#b6c4e2]">
-                          {description}
-                        </p>
-                      </div>
-                      <span
-                        className={`relative z-10 inline-flex items-center gap-2 text-sm font-semibold text-[#8fc8ff] ${
-                          isWide ? "md:ml-auto" : "mt-auto pt-6"
-                        }`}
-                      >
-                        Explore Services
-                        <ArrowRight
-                          aria-hidden="true"
-                          size={16}
-                          className="transition-transform group-hover:translate-x-1"
-                        />
-                      </span>
-                    </Link>
-                  </ScrollReveal>
-                );
-              },
+                    <Image
+                      src={image}
+                      alt={title}
+                      fill
+                      sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+                      className={`object-cover ${imagePosition} opacity-65 transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none`}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071330]/95 via-[#071330]/45 to-[#071330]/15"
+                    />
+
+                    <span className="relative z-10 mb-1 grid size-12 shrink-0 place-items-center rounded-2xl border border-white/20 bg-gradient-to-br from-[#1e6fea]/90 to-[#22d3ee]/85 text-white backdrop-blur-sm">
+                      <Icon aria-hidden="true" size={23} strokeWidth={1.8} />
+                    </span>
+                    <div className="relative z-10 mt-auto pt-12">
+                      <h3 className="text-lg font-bold leading-6 text-white">
+                        {title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-6 text-[#dbe7ff]">
+                        {description}
+                      </p>
+                    </div>
+                    <span className="relative z-10 inline-flex items-center gap-2 pt-5 text-sm font-semibold text-[#8fc8ff]">
+                      Explore Services
+                      <ArrowRight
+                        aria-hidden="true"
+                        size={16}
+                        className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
+                      />
+                    </span>
+                  </Link>
+                </ScrollReveal>
+              ),
             )}
           </div>
         </Container>
@@ -543,23 +478,23 @@ export default function Home() {
               />
               How we work
             </p>
-            <h2 className="mt-4 text-[clamp(30px,3.6vw,46px)] font-bold leading-tight tracking-[-0.04em] text-[#0b1b3d]">
+            <h2 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-[-0.04em] text-[#0b1b3d] sm:text-5xl">
               A process that doesn&apos;t skip steps
             </h2>
             <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-              The same four stages, whether it&apos;s a two-week engagement or
-              a multi-year build.
+              The same four stages, whether it&apos;s a two-week engagement or a
+              multi-year build.
             </p>
           </ScrollReveal>
 
           <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-y-8 sm:grid-cols-2 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-3 lg:gap-y-0 xl:gap-x-0">
             {processSteps.map(
-              ({ title, description, icon: Icon }, index) => {
+              ({ number, title, description, icon: Icon }, index) => {
                 const isAccent = index % 2 === 0;
 
                 return (
                   <ScrollReveal
-                    key={title}
+                    key={number}
                     className="relative flex justify-center"
                     delay={index * 35}
                   >
@@ -583,12 +518,15 @@ export default function Home() {
                             : "bg-blue-50 text-blue-700"
                         }`}
                       >
-                        <Icon
-                          aria-hidden="true"
-                          size={17}
-                          strokeWidth={1.8}
-                        />
+                        <Icon aria-hidden="true" size={17} strokeWidth={1.8} />
                       </span>
+                      <p
+                        className={`text-[9px] font-bold uppercase tracking-[0.12em] ${
+                          isAccent ? "text-[#8fc8ff]" : "text-blue-700"
+                        }`}
+                      >
+                        Stage {number}
+                      </p>
                       <h3
                         className={`mt-1 text-lg font-bold leading-5 sm:text-xl ${
                           isAccent ? "text-white" : "text-[#0b1b3d]"
@@ -622,7 +560,7 @@ export default function Home() {
               />
               Industries we serve
             </p>
-            <h2 className="mt-4 text-[clamp(30px,3.6vw,46px)] font-bold leading-tight tracking-[-0.04em] text-[#0b1b3d]">
+            <h2 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-[-0.04em] text-[#0b1b3d] sm:text-5xl">
               Domain depth, not just tech skills
             </h2>
             <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
@@ -632,24 +570,31 @@ export default function Home() {
           </ScrollReveal>
 
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
-            {industries.map(({ title, description, icon: Icon, image }) => (
-              <ScrollReveal key={title} className="h-full">
-                <article className="relative flex h-full min-h-[310px] flex-col overflow-hidden rounded-[24px] border border-[#d6e2f5]/80 bg-[#071330] p-6 shadow-[0_14px_38px_rgba(11,27,61,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[#3b9bff]/60 hover:shadow-[0_20px_40px_rgba(15,42,107,0.28)] motion-reduce:transition-none sm:min-h-[330px]">
-                    <Image
-                      src={image}
-                      alt={title}
-                      fill
-                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover object-center"
-                    />
+            {industries.map(
+              ({ title, description, icon: Icon, image }, index) => (
+                <ScrollReveal key={title} delay={index * 45} className="h-full">
+                  <article className="group relative isolate flex h-full min-h-[310px] flex-col overflow-hidden rounded-[24px] bg-[#071330] p-6 shadow-[0_14px_38px_rgba(11,27,61,0.12)] transition-transform duration-300 [transform:translateZ(0)] hover:-translate-y-1 motion-reduce:transition-none sm:min-h-[330px]">
+                    <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[24px] [clip-path:inset(0_round_24px)]">
+                      <Image
+                        src={image}
+                        alt={title}
+                        fill
+                        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+                      />
 
-                    <div
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-[#071330]/95 via-[#071330]/45 to-[#071330]/20"
+                      />
+                    </div>
+                    <span
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#071330]/95 via-[#071330]/45 to-[#071330]/20"
+                      className="pointer-events-none absolute inset-0 z-20 rounded-[24px] ring-1 ring-inset ring-[#d6e2f5]/50 transition-shadow duration-300 group-hover:ring-white/40 motion-reduce:transition-none"
                     />
 
-                    <div className="relative z-10">
-                      <span className="grid size-12 place-items-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-[0_8px_24px_rgba(7,19,48,0.25)] backdrop-blur-md">
+                    <div className="relative z-10 flex items-start">
+                      <span className="grid size-12 place-items-center rounded-2xl border border-white/25 bg-white/15 text-white backdrop-blur-sm">
                         <Icon aria-hidden="true" size={22} strokeWidth={1.8} />
                       </span>
                     </div>
@@ -666,9 +611,10 @@ export default function Home() {
                         {description}
                       </p>
                     </div>
-                </article>
-              </ScrollReveal>
-            ))}
+                  </article>
+                </ScrollReveal>
+              ),
+            )}
           </div>
         </Container>
       </section>
@@ -717,7 +663,7 @@ export default function Home() {
                     alt="Team collaborating"
                     fill
                     sizes="(max-width: 900px) 100vw, 50vw"
-                    className="object-cover opacity-80 transition-[opacity,transform] duration-500 ease-out group-hover:scale-105 group-hover:opacity-100 motion-reduce:transition-none"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
                   />
                 </div>
                 <div className="group relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#1e6fea] to-[#22d3ee] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(11,27,61,0.2)] motion-reduce:transition-none">
@@ -726,7 +672,7 @@ export default function Home() {
                     alt="Cybersecurity technology"
                     fill
                     sizes="(max-width: 900px) 100vw, 25vw"
-                    className="object-cover opacity-80 transition-[opacity,transform] duration-500 ease-out group-hover:scale-105 group-hover:opacity-100 motion-reduce:transition-none"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
                   />
                 </div>
                 <div className="group relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#0f2a6b] to-[#1e6fea] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(11,27,61,0.2)] motion-reduce:transition-none">
@@ -735,7 +681,7 @@ export default function Home() {
                     alt="Global technology network"
                     fill
                     sizes="(max-width: 900px) 100vw, 25vw"
-                    className="object-cover opacity-80 transition-[opacity,transform] duration-500 ease-out group-hover:scale-105 group-hover:opacity-100 motion-reduce:transition-none"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
                   />
                 </div>
               </div>
@@ -808,14 +754,14 @@ export default function Home() {
             <p className="mt-[18px] text-base leading-7 text-[#5b6472] sm:text-[17.5px] sm:leading-8">
               REPOX Technology is a global technology services firm helping
               enterprises and growth companies modernise platforms, adopt AI
-              responsibly, and build capability centres that actually work.
-              With consultants spread across Australia and India, we&apos;re a
+              responsibly, and build capability centres that actually work. With
+              consultants spread across Australia and India, we&apos;re a
               trusted delivery partner for organisations navigating a
               fast-moving, high-stakes technology landscape.
             </p>
             <p className="mt-[18px] text-base leading-7 text-[#5b6472] sm:text-[17.5px] sm:leading-8">
               From consulting and delivery to security, data, and talent, REPOX
-              Technology brings one team across the whole journey - GCC &amp;
+              Technology brings one team across the whole journey — GCC &amp;
               Outsourcing, Strategy &amp; Consulting, AI Automation &amp; Data,
               Education &amp; Training, Cyber Security, Talent &amp;
               Augmentation, and Technology Solutions.
@@ -826,25 +772,23 @@ export default function Home() {
             Our values
           </h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
-            {companyValues.map(
-              ({ title, description, icon: Icon }, index) => (
-                <ScrollReveal key={title} delay={index * 30} className="h-full">
-                  <article className="h-full rounded-[20px] border border-[#e3e8f2] bg-[#f4f7fd] p-7 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_20px_50px_-20px_rgba(11,27,61,0.25)] sm:p-8">
-                    <span className="mb-[22px] grid size-[50px] place-items-center rounded-full border border-[#cfe0ff] bg-white text-[#1e6fea]">
-                      <Icon aria-hidden="true" size={21} strokeWidth={1.8} />
-                    </span>
-                    <div>
-                      <h3 className="mb-2 text-[19px] font-bold leading-7 text-[#0b1b3d]">
-                        {title}
-                      </h3>
-                      <p className="text-[15px] leading-6 text-[#5b6472]">
-                        {description}
-                      </p>
-                    </div>
-                  </article>
-                </ScrollReveal>
-              ),
-            )}
+            {companyValues.map(({ title, description, icon: Icon }, index) => (
+              <ScrollReveal key={title} delay={index * 30} className="h-full">
+                <article className="h-full rounded-[20px] border border-[#e3e8f2] bg-[#f4f7fd] p-7 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_20px_50px_-20px_rgba(11,27,61,0.25)] sm:p-8">
+                  <span className="mb-[22px] grid size-[50px] place-items-center rounded-full border border-[#cfe0ff] bg-white text-[#1e6fea]">
+                    <Icon aria-hidden="true" size={21} strokeWidth={1.8} />
+                  </span>
+                  <div>
+                    <h3 className="mb-2 text-[19px] font-bold leading-7 text-[#0b1b3d]">
+                      {title}
+                    </h3>
+                    <p className="text-[15px] leading-6 text-[#5b6472]">
+                      {description}
+                    </p>
+                  </div>
+                </article>
+              </ScrollReveal>
+            ))}
           </div>
         </Container>
       </section>
@@ -954,45 +898,66 @@ export default function Home() {
                     stroke="#071330"
                     strokeWidth="5"
                   >
-                    <text x="884" y="371.6">Sydney</text>
-                    <text x="850.7" y="406.7">Melbourne</text>
-                    <text x="665.5" y="233.4">Bangalore</text>
-                    <text x="731" y="233.1">Chennai</text>
-                    <text x="677.2" y="199.9">Pune</text>
-                    <text x="726" y="203.7">Hyderabad</text>
+                    <text x="884" y="371.6">
+                      Sydney
+                    </text>
+                    <text x="850.7" y="406.7">
+                      Melbourne
+                    </text>
+                    <text x="665.5" y="233.4">
+                      Bangalore
+                    </text>
+                    <text x="731" y="233.1">
+                      Chennai
+                    </text>
+                    <text x="677.2" y="199.9">
+                      Pune
+                    </text>
+                    <text x="726" y="203.7">
+                      Hyderabad
+                    </text>
                   </g>
                 </svg>
               </div>
             </div>
           </ScrollReveal>
 
-          {deliveryHubs.map(({ country, columnsClass, locations }, groupIndex) => (
-            <section key={country} className={groupIndex === 0 ? "mt-[34px]" : "mt-10"}>
-              <ScrollReveal className="mb-4 flex items-center gap-2.5 text-[#22d3ee]">
-                <Globe aria-hidden="true" size={22} />
-                <h3 className="text-xl font-bold">{country}</h3>
-              </ScrollReveal>
-              <div className={columnsClass}>
-                {locations.map(({ name, description }, index) => (
-                  <ScrollReveal key={name} delay={index * 30} className="h-full">
-                    <article className="flex h-full items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.04] px-5 py-5 transition-all duration-300 hover:border-[#3b9bff]/40 hover:bg-[#1e6fea]/[0.16]">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#22d3ee]/[0.12] text-[#22d3ee]">
-                        <MapPin aria-hidden="true" size={20} />
-                      </span>
-                      <div>
-                        <h4 className="text-[17px] font-bold text-white">
-                          {name}
-                        </h4>
-                        <p className="text-[13.5px] text-[#9fb1d6]">
-                          {description}
-                        </p>
-                      </div>
-                    </article>
-                  </ScrollReveal>
-                ))}
-              </div>
-            </section>
-          ))}
+          {deliveryHubs.map(
+            ({ country, columnsClass, locations }, groupIndex) => (
+              <section
+                key={country}
+                className={groupIndex === 0 ? "mt-[34px]" : "mt-10"}
+              >
+                <ScrollReveal className="mb-4 flex items-center gap-2.5 text-[#22d3ee]">
+                  <Globe aria-hidden="true" size={22} />
+                  <h3 className="text-xl font-bold">{country}</h3>
+                </ScrollReveal>
+                <div className={columnsClass}>
+                  {locations.map(({ name, description }, index) => (
+                    <ScrollReveal
+                      key={name}
+                      delay={index * 30}
+                      className="h-full"
+                    >
+                      <article className="flex h-full items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.04] px-5 py-5 transition-all duration-300 hover:border-[#3b9bff]/40 hover:bg-[#1e6fea]/[0.16]">
+                        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#22d3ee]/[0.12] text-[#22d3ee]">
+                          <MapPin aria-hidden="true" size={20} />
+                        </span>
+                        <div>
+                          <h4 className="text-[17px] font-bold text-white">
+                            {name}
+                          </h4>
+                          <p className="text-[13.5px] text-[#9fb1d6]">
+                            {description}
+                          </p>
+                        </div>
+                      </article>
+                    </ScrollReveal>
+                  ))}
+                </div>
+              </section>
+            ),
+          )}
         </Container>
       </section>
 
@@ -1017,7 +982,7 @@ export default function Home() {
               Ready to move faster?
             </h2>
             <p className="mx-auto mt-[18px] mb-[38px] max-w-[600px] text-[18.5px] leading-8 text-[#c3d0ec]">
-              Tell us what you&apos;re building or fixing - we&apos;ll tell you
+              Tell us what you&apos;re building or fixing — we&apos;ll tell you
               honestly if we&apos;re the right fit.
             </p>
             <div className="flex flex-wrap justify-center gap-[14px]">
@@ -1029,7 +994,7 @@ export default function Home() {
                 Talk to Our Team
               </Link>
               <Link
-                href="#services"
+                href="#what-we-do"
                 className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/[0.04] px-6 py-3.5 font-semibold text-white transition-colors hover:bg-white/[0.12]"
               >
                 See What We Do
@@ -1051,7 +1016,7 @@ export default function Home() {
                   />
                   Get in Touch
                 </p>
-                <h2 className="mt-5 text-[clamp(30px,3.6vw,46px)] font-bold leading-tight tracking-[-0.04em] text-white">
+                <h2 className="mt-5 text-3xl font-bold leading-tight tracking-[-0.04em] text-white sm:text-4xl">
                   Let&apos;s discuss your{" "}
                   <span className="bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-transparent">
                     technology goals
@@ -1125,7 +1090,6 @@ export default function Home() {
           </ScrollReveal>
         </Container>
       </section>
-
     </main>
   );
 }

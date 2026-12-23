@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ChevronRight, Mail, MapPin, Phone } from "lucide-react";
 import Container from "../components/ui/Container";
 import ContactForm from "../components/ui/ContactForm";
+import ScrollReveal from "../components/ui/ScrollReveal";
 
 export const metadata: Metadata = {
   title: "Contact REPOX Technology",
@@ -48,7 +49,8 @@ export default function ContactPage() {
       <section className="bg-white py-14 sm:py-20 lg:py-24">
         <Container>
           <div className="grid overflow-hidden rounded-3xl border border-blue-100 shadow-[0_12px_36px_rgba(37,99,235,0.08)] md:grid-cols-2">
-            <div className="bg-[#071330] p-7 sm:p-10 lg:p-12">
+            <ScrollReveal className="h-full">
+              <div className="h-full bg-[#071330] p-7 sm:p-10 lg:p-12">
               <p className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/70 px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
                 <span
                   aria-hidden="true"
@@ -67,15 +69,17 @@ export default function ContactPage() {
                 your business.
               </p>
               <ContactForm />
-            </div>
+              </div>
+            </ScrollReveal>
 
-            <div
-              className="flex min-w-0 flex-col items-center justify-center gap-3 bg-center bg-cover p-7 sm:p-10 lg:p-12"
-              style={{
-                backgroundImage:
-                  "linear-gradient(rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.38)), url('/contact_bg.svg')",
-              }}
-            >
+            <ScrollReveal className="h-full" delay={100}>
+              <div
+                className="flex h-full min-w-0 flex-col items-center justify-center gap-3 bg-center bg-cover p-7 sm:p-10 lg:p-12"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.38)), url('/contact_bg.svg')",
+                }}
+              >
               <div className="flex min-h-32 w-full max-w-[380px] items-center gap-3 rounded-2xl border border-white/70 bg-white/85 p-4 shadow-sm sm:min-h-28">
                 <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
                   <MapPin aria-hidden="true" size={21} />
@@ -125,14 +129,15 @@ export default function ContactPage() {
                   </a>
                 </div>
               </div>
-            </div>
+              </div>
+            </ScrollReveal>
           </div>
         </Container>
       </section>
 
       <section className="bg-[#071330] py-14 text-white sm:py-20">
         <Container>
-          <div className="mx-auto max-w-5xl text-center">
+          <ScrollReveal className="mx-auto max-w-5xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#22d3ee]">
               Global presence
             </p>
@@ -157,28 +162,28 @@ export default function ContactPage() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0"
                 >
-                  <span className="absolute left-[64%] top-[52%] rounded bg-[#071330]/85 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#22d3ee] backdrop-blur-sm sm:text-xs">
+                  <span className="absolute left-[71.5%] top-[58%] -translate-x-1/2 whitespace-nowrap rounded-md bg-[#071330]/90 px-2 py-0.5 text-[11px] font-bold uppercase leading-none tracking-wider text-[#22d3ee] ring-1 ring-[#22d3ee]/25 backdrop-blur-sm sm:px-2.5 sm:py-1 sm:text-sm md:text-base">
                     India
                   </span>
-                  <span className="absolute left-[60%] top-[39%] rounded bg-[#071330]/85 px-1.5 py-0.5 text-[9px] font-medium text-white backdrop-blur-sm sm:px-2 sm:py-1 sm:text-[11px]">
+                  <span className="absolute left-[69%] top-[34%] -translate-x-full whitespace-nowrap rounded-md bg-[#071330]/85 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white ring-1 ring-white/10 backdrop-blur-sm sm:px-2.5 sm:py-1 sm:text-sm md:text-base">
                     Pune
                   </span>
-                  <span className="absolute left-[74%] top-[39%] rounded bg-[#071330]/85 px-1.5 py-0.5 text-[9px] font-medium text-white backdrop-blur-sm sm:px-2 sm:py-1 sm:text-[11px]">
+                  <span className="absolute left-[74%] top-[34%] whitespace-nowrap rounded-md bg-[#071330]/85 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white ring-1 ring-white/10 backdrop-blur-sm sm:px-2.5 sm:py-1 sm:text-sm md:text-base">
                     Hyderabad
                   </span>
-                  <span className="absolute left-[59%] top-[47%] rounded bg-[#071330]/85 px-1.5 py-0.5 text-[9px] font-medium text-white backdrop-blur-sm sm:px-2 sm:py-1 sm:text-[11px]">
+                  <span className="absolute left-[69%] top-[46%] -translate-x-full whitespace-nowrap rounded-md bg-[#071330]/85 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white ring-1 ring-white/10 backdrop-blur-sm sm:px-2.5 sm:py-1 sm:text-sm md:text-base">
                     Bangalore
                   </span>
-                  <span className="absolute left-[74%] top-[48%] rounded bg-[#071330]/85 px-1.5 py-0.5 text-[9px] font-medium text-white backdrop-blur-sm sm:px-2 sm:py-1 sm:text-[11px]">
+                  <span className="absolute left-[74%] top-[46%] whitespace-nowrap rounded-md bg-[#071330]/85 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white ring-1 ring-white/10 backdrop-blur-sm sm:px-2.5 sm:py-1 sm:text-sm md:text-base">
                     Chennai
                   </span>
-                  <span className="absolute left-[79%] top-[83%] rounded bg-[#071330]/85 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#22d3ee] backdrop-blur-sm sm:text-xs">
+                  <span className="absolute left-[87%] top-[79%] -translate-x-full whitespace-nowrap rounded-md bg-[#071330]/90 px-2 py-0.5 text-[11px] font-bold uppercase leading-none tracking-wider text-[#22d3ee] ring-1 ring-[#22d3ee]/25 backdrop-blur-sm sm:px-2.5 sm:py-1 sm:text-sm md:text-base">
                     Australia
                   </span>
-                  <span className="absolute left-[79%] top-[74%] rounded bg-[#071330]/85 px-1.5 py-0.5 text-[9px] font-medium text-white backdrop-blur-sm sm:px-2 sm:py-1 sm:text-[11px]">
+                  <span className="absolute left-[88%] top-[68%] -translate-x-full whitespace-nowrap rounded-md bg-[#071330]/85 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white ring-1 ring-white/10 backdrop-blur-sm sm:px-2.5 sm:py-1 sm:text-sm md:text-base">
                     Sydney
                   </span>
-                  <span className="absolute left-[77%] top-[90%] rounded bg-[#071330]/85 px-1.5 py-0.5 text-[9px] font-medium text-white backdrop-blur-sm sm:px-2 sm:py-1 sm:text-[11px]">
+                  <span className="absolute left-[87%] top-[90%] -translate-x-full whitespace-nowrap rounded-md bg-[#071330]/85 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white ring-1 ring-white/10 backdrop-blur-sm sm:px-2.5 sm:py-1 sm:text-sm md:text-base">
                     Melbourne
                   </span>
                 </div>
@@ -196,7 +201,7 @@ export default function ContactPage() {
                 Bangalore, Chennai, Pune, and Hyderabad
               </p>
             </div>
-          </div>
+          </ScrollReveal>
         </Container>
       </section>
     </main>

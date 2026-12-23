@@ -10,30 +10,27 @@ import {
   ShieldCheck,
   TrendingUp,
 } from "lucide-react";
+import { servicesData } from "@/app/data/services";
 import Container from "../ui/Container";
 
 const footerSections = [
   {
     title: "Services",
-    links: [
-      ["GCC & Outsourcing", "/#service-cards"],
-      ["Strategy & Consulting", "/#service-cards"],
-      ["AI Automation & Data", "/#service-cards"],
-      ["Education & Training", "/#service-cards"],
-      ["Cyber Security", "/#service-cards"],
-      ["Talent & Augmentation", "/#service-cards"],
-      ["Technology Solutions", "/#service-cards"],
-    ],
+    links: servicesData.map(
+      (service): [string, string] => [
+        service.title,
+        `/services/${service.slug}`,
+      ],
+    ),
   },
   {
     title: "Company",
     links: [
-      ["About Us", "/#about"],
-      ["Leadership", "#"],
+      ["Home", "/"],
+      ["About", "/about"],
+      ["Contact", "/contact"],
+      ["Services", "/#what-we-do"],
       ["Careers", "/careers"],
-      ["Locations", "/#presence"],
-      ["Partnerships", "#"],
-      ["Contact Us", "/contact"],
     ],
   },
   {
@@ -156,6 +153,7 @@ export default function Footer() {
                 alt=""
                 width={872}
                 height={183}
+                sizes="210px"
                 className="h-11 w-auto"
               />
             </Link>
@@ -164,9 +162,12 @@ export default function Footer() {
               engineering delivery, security, and talent - built to actually get
               used.
             </p>
+            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-[#dbe5fa]">
+              Follow us on
+            </p>
             <nav
               aria-label="Social media"
-              className="mt-5 flex justify-center gap-2.5 sm:justify-start"
+              className="mt-2 flex justify-center gap-2.5 sm:justify-start"
             >
               {socialLinks.map(({ label, href, hoverClass, icon }) => (
                 <a

@@ -10,24 +10,21 @@ import {
   X,
 } from "lucide-react";
 import { type MouseEvent } from "react";
+import { servicesData } from "@/app/data/services";
 import Container from "../ui/Container";
 
 const navLinks = [
   { name: "Home", href: "/" },
-  { name: "About", href: "/#why-repox" },
+  { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
-  { name: "Services", href: "/#service-cards" },
+  { name: "Services", href: "/#what-we-do" },
   { name: "Careers", href: "/careers" },
 ];
 
-const serviceMenuItems = [
-  { name: "Cloud Solutions", href: "/#cloud-solutions" },
-  { name: "Cyber Security", href: "/#cyber-security" },
-  { name: "IT Consulting", href: "/#it-consulting" },
-  { name: "Digital Transformation", href: "/#digital-transformation" },
-  { name: "Innovative Solutions", href: "/#innovative-solutions" },
-  { name: "Managed IT Services", href: "/#managed-it-services" },
-];
+const serviceMenuItems = servicesData.map((service) => ({
+  name: service.title,
+  href: `/services/${service.slug}`,
+}));
 
 export default function Navbar() {
   const linkClassName =
@@ -73,6 +70,7 @@ export default function Navbar() {
               alt=""
               width={872}
               height={183}
+              sizes="230px"
               className="h-12 w-auto"
               loading="eager"
               fetchPriority="high"
@@ -125,12 +123,22 @@ export default function Navbar() {
               ),
             )}
           </div>
-          <Link
-            href="/contact"
-            className="hidden rounded-full bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-700/20 hover:brightness-110 lg:inline-flex lg:justify-self-end"
+          <a
+            href="tel:+917066266165"
+            aria-label="Call +91 7066266165"
+            title="Call +91 7066266165"
+            className="nav-call-btn group relative hidden size-11 items-center justify-center rounded-full bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] text-white ring-4 ring-[#1e6fea]/15 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1e6fea] lg:inline-flex lg:justify-self-end"
           >
-            Contact Us
-          </Link>
+            <span
+              aria-hidden="true"
+              className="nav-call-ring pointer-events-none absolute inset-0 rounded-full bg-gradient-to-r from-[#1e6fea]/45 to-[#22d3ee]/45"
+            />
+            <Phone
+              aria-hidden="true"
+              size={19}
+              className="nav-call-icon relative z-10"
+            />
+          </a>
         </Container>
         <details className="mobile-nav-disclosure group lg:hidden">
           <summary

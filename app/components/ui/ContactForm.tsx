@@ -81,9 +81,6 @@ export default function ContactForm() {
       >
         Continue to email
       </button>
-      <p className="text-xs leading-5 text-[#c3d0ec]">
-        This opens your email app with your message ready to send.
-      </p>
     </form>
   );
 }
