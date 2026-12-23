@@ -9,15 +9,15 @@ import {
   Phone,
   X,
 } from "lucide-react";
-import { type MouseEvent } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { servicesData } from "@/app/data/services";
 import Container from "../ui/Container";
 
-const navLinks = [
+const navLinks: Array<{ name: string; href?: string }> = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
-  { name: "Services", href: "/#what-we-do" },
+  { name: "Services" },
   { name: "Careers", href: "/careers" },
 ];
 
@@ -27,10 +27,41 @@ const serviceMenuItems = servicesData.map((service) => ({
 }));
 
 export default function Navbar() {
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const linkClassName =
     "text-sm font-medium text-[#0b1b3d] hover:text-[#1e6fea]";
 
+  useEffect(() => {
+    const handlePointerDown = (event: globalThis.MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        event.target instanceof Node &&
+        !dropdownRef.current.contains(event.target)
+      ) {
+        setServicesOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setServicesOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
   const closeMobileMenu = (event: MouseEvent<HTMLAnchorElement>) => {
+    const nestedMenu = event.currentTarget.closest("details");
+    if (nestedMenu instanceof HTMLDetailsElement) {
+      nestedMenu.open = false;
+    }
     const menu = event.currentTarget.closest("details.mobile-nav-disclosure");
     if (menu instanceof HTMLDetailsElement) {
       menu.open = false;
@@ -80,21 +111,37 @@ export default function Navbar() {
           <div className="hidden items-center gap-6 lg:flex">
             {navLinks.map((link) =>
               link.name === "Services" ? (
-                <div key={link.name} className="group relative">
-                  <Link
-                    href={link.href}
+                <div
+                  key={link.name}
+                  ref={dropdownRef}
+                  className="relative"
+                  onMouseEnter={() => setServicesOpen(true)}
+                  onMouseLeave={() => setServicesOpen(false)}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={servicesOpen}
                     aria-haspopup="true"
                     aria-controls="desktop-services-menu"
-                    className={`${linkClassName} inline-flex items-center gap-1.5`}
+                    onClick={() => setServicesOpen((open) => !open)}
+                    className={`${linkClassName} inline-flex cursor-pointer items-center gap-1.5`}
                   >
                     {link.name}
                     <ChevronDown
                       aria-hidden="true"
                       size={15}
-                      className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180"
+                      className={`transition-transform duration-150 ${
+                        servicesOpen ? "rotate-180" : ""
+                      }`}
                     />
-                  </Link>
-                  <div className="invisible pointer-events-none absolute left-1/2 top-full z-20 w-72 -translate-x-1/2 pt-3 opacity-0 transition-[opacity,visibility] duration-150 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100">
+                  </button>
+                  <div
+                    className={`absolute left-1/2 top-full z-20 w-72 -translate-x-1/2 pt-3 transition-[opacity,visibility] duration-150 ${
+                      servicesOpen
+                        ? "pointer-events-auto visible opacity-100"
+                        : "pointer-events-none invisible opacity-0"
+                    }`}
+                  >
                     <ul
                       id="desktop-services-menu"
                       className="rounded-2xl border border-slate-200/80 bg-white p-2 shadow-xl shadow-slate-900/10"
@@ -103,6 +150,7 @@ export default function Navbar() {
                         <li key={service.name}>
                           <Link
                             href={service.href}
+                            onClick={() => setServicesOpen(false)}
                             className="block rounded-xl px-3 py-2.5 text-sm font-medium text-[#0b1b3d] hover:bg-[#f4f7fd] hover:text-[#1e6fea]"
                           >
                             {service.name}
@@ -115,7 +163,7 @@ export default function Navbar() {
               ) : (
                 <Link
                   key={link.name}
-                  href={link.href}
+                  href={link.href ?? "/"}
                   className={linkClassName}
                 >
                   {link.name}
@@ -186,7 +234,7 @@ export default function Navbar() {
                 ) : (
                   <Link
                     key={link.name}
-                    href={link.href}
+                    href={link.href ?? "/"}
                     onClick={closeMobileMenu}
                     className="rounded-xl px-3 py-2.5 text-sm font-medium text-[#0b1b3d] hover:bg-[#f4f7fd] hover:text-[#1e6fea]"
                   >
