@@ -251,16 +251,17 @@ export default function Home() {
             <h1 className="max-w-[900px] text-[clamp(24px,4.8vw,54px)] font-semibold leading-[1.12] tracking-[-0.035em] text-white">
               <span className="block">
                 We{" "}
-                <span className="font-semibold italic">
+                <span className="-mr-[0.15em] bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text pr-[0.15em] font-semibold italic text-transparent">
                   secure
                 </span>{" "}
                 what your
               </span>
               <span className="mt-1 block">
                 business{" "}
-                <span className="font-semibold italic">
-                  cannot afford to lose
-                </span>
+                <span className="bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text pr-[0.15em] font-semibold italic text-transparent">
+                  cannot afford
+                </span>{" "}{" "}
+                 to lose
               </span>
             </h1>
 
@@ -685,7 +686,7 @@ export default function Home() {
               </div>
 
               <div
-                className="flex min-w-0 flex-col items-center gap-3 bg-center bg-cover p-7 sm:p-10 lg:p-12"
+                className="flex h-full min-w-0 flex-col items-center justify-center gap-3 bg-center bg-cover p-7 sm:p-10 lg:p-12"
                 style={{
                   backgroundImage:
                     "linear-gradient(rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.38)), url('/contact_bg.svg')",
@@ -693,7 +694,7 @@ export default function Home() {
               >
                 
 
-                <div className="flex min-h-28 w-full max-w-[380px] flex-1 items-center gap-2 rounded-2xl border border-white/70 bg-white/85 p-3 shadow-sm transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-md sm:gap-3 sm:p-4">
+                <div className="flex w-full max-w-[380px] items-center gap-2 rounded-2xl border border-white/70 bg-white/85 px-3 py-6 text-left shadow-sm transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-md sm:gap-3 sm:px-4">
                   <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
                     <Phone aria-hidden="true" size={20} />
                   </span>
@@ -710,7 +711,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="flex min-h-28 w-full max-w-[380px] flex-1 items-center gap-2 rounded-2xl border border-white/70 bg-white/85 p-3 shadow-sm transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-md sm:gap-3 sm:p-4">
+                <div className="flex w-full max-w-[380px] items-center gap-2 rounded-2xl border border-white/70 bg-white/85 px-3 py-6 text-left shadow-sm transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-md sm:gap-3 sm:px-4">
                   <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
                     <Mail aria-hidden="true" size={20} />
                   </span>

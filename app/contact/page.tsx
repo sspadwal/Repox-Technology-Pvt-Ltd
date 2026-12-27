@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, Mail, MapPin, Phone } from "lucide-react";
+import { ChevronRight, Mail, Phone } from "lucide-react";
 import Container from "../components/ui/Container";
 import ContactForm from "../components/ui/ContactForm";
 import ScrollReveal from "../components/ui/ScrollReveal";
@@ -80,55 +80,39 @@ export default function ContactPage() {
                     "linear-gradient(rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.38)), url('/contact_bg.svg')",
                 }}
               >
-              <div className="flex min-h-32 w-full max-w-[380px] items-center gap-3 rounded-2xl border border-white/70 bg-white/85 p-4 shadow-sm sm:min-h-28">
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
-                  <MapPin aria-hidden="true" size={21} />
-                </span>
-                <div className="min-w-0">
-                  <p className="bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-base font-bold uppercase text-transparent">
-                    Registered Address
-                  </p>
-                  <address className="mt-1 text-[15px] leading-5 text-slate-700 not-italic">
-                    2088, Ganesh Nagar, Murbad, Thane,
-                    <br />
-                    Maharashtra, India 421401
-                  </address>
+                <div className="flex w-full max-w-[380px] items-center gap-2 rounded-2xl border border-white/70 bg-white/85 px-3 py-6 text-left shadow-sm transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-md sm:gap-3 sm:px-4">
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                    <Phone aria-hidden="true" size={20} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-base font-bold uppercase tracking-[0.14em] text-transparent">
+                      Mobile
+                    </p>
+                    <a
+                      href="tel:+917066266165"
+                      className="mt-1 inline-block break-all text-[15px] font-medium text-slate-700 hover:text-blue-700"
+                    >
+                      +91 7066266165
+                    </a>
+                  </div>
                 </div>
-              </div>
 
-              <div className="flex min-h-28 w-full max-w-[380px] items-center gap-3 rounded-2xl border border-white/70 bg-white/85 p-4 shadow-sm">
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
-                  <Phone aria-hidden="true" size={20} />
-                </span>
-                <div className="min-w-0">
-                  <p className="bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-base font-bold uppercase tracking-[0.14em] text-transparent">
-                    Mobile
-                  </p>
-                  <a
-                    href="tel:+917066266165"
-                    className="mt-1 inline-block break-all text-[15px] font-medium text-slate-700 hover:text-blue-700"
-                  >
-                    +91 7066266165
-                  </a>
+                <div className="flex w-full max-w-[380px] items-center gap-2 rounded-2xl border border-white/70 bg-white/85 px-3 py-6 text-left shadow-sm transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-md sm:gap-3 sm:px-4">
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                    <Mail aria-hidden="true" size={20} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-base font-bold uppercase tracking-[0.14em] text-transparent">
+                      Email
+                    </p>
+                    <a
+                      href="mailto:shailesh.padwal@repoxtechnology.com"
+                      className="mt-1 inline-block break-all text-[15px] font-medium text-slate-700 hover:text-blue-700"
+                    >
+                      shailesh.padwal@repoxtechnology.com
+                    </a>
+                  </div>
                 </div>
-              </div>
-
-              <div className="flex min-h-28 w-full max-w-[380px] items-center gap-3 rounded-2xl border border-white/70 bg-white/85 p-4 shadow-sm">
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
-                  <Mail aria-hidden="true" size={20} />
-                </span>
-                <div className="min-w-0">
-                  <p className="bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-base font-bold uppercase tracking-[0.14em] text-transparent">
-                    Email
-                  </p>
-                  <a
-                    href="mailto:info@repoxtechnology.com"
-                    className="mt-1 inline-block break-all text-[15px] font-medium text-slate-700 hover:text-blue-700"
-                  >
-                    info@repoxtechnology.com
-                  </a>
-                </div>
-              </div>
               </div>
             </ScrollReveal>
           </div>

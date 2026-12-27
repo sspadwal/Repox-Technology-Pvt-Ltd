@@ -253,8 +253,12 @@ export default function AboutPage() {
                 />
                 About us
               </p>
-              <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-[#0b1b3d] sm:text-5xl">
-                Advancing Security In A Connected Era
+              <h1 className="mt-5 pl-[0.04em] pt-[0.08em] text-4xl font-semibold leading-[1.12] tracking-[-0.035em] text-[#0b1b3d] sm:text-5xl">
+                Advancing{" "}
+                <span className="bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-transparent">
+                  Security
+                </span>{" "}
+                In A Connected Era
               </h1>
               <p className="mt-6 max-w-[680px] text-base leading-7 text-[#5b6472] sm:text-lg sm:leading-8">
                 <span className="font-bold bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-transparent">
@@ -292,14 +296,7 @@ export default function AboutPage() {
                   className="object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#071330]/85 via-[#071330]/10 to-transparent" />
-                <div className="absolute bottom-6 left-6 max-w-sm rounded-2xl border border-white/15 bg-white/[0.07] p-5 text-white backdrop-blur-md sm:bottom-8 sm:left-8 sm:p-6">
-                  <p className="text-lg font-bold sm:text-xl">
-                    One team, everywhere
-                  </p>
-                  <p className="mt-1 text-sm leading-6 text-[#c3d0ec]">
-                    5,000+ consultants across our delivery network
-                  </p>
-                </div>
+                
               </div>
             </ScrollReveal>
           </div>
