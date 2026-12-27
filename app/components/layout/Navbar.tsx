@@ -77,14 +77,14 @@ export default function Navbar() {
             className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap transition-colors hover:text-white"
           >
             <Phone aria-hidden="true" size={14} />
-            7066266165
+            +91 7066266165
           </a>
           <a
-            href="mailto:info@repoxtechnology.com"
+            href="mailto:shailesh.padwal@repoxtechnology.com"
             className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap transition-colors hover:text-white"
           >
             <Mail aria-hidden="true" size={14} />
-            info@repoxtechnology.com
+            shailesh.padwal@repoxtechnology.com
           </a>
         </Container>
       </div>

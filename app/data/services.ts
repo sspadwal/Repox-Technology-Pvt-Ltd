@@ -29,61 +29,61 @@ export interface ServiceItem {
 
 export const servicesData: ServiceItem[] = [
   {
-    slug: "gcc-outsourcing",
-    title: "GCC & Outsourcing",
+    slug: "cyber-security",
+    title: "Cyber Security",
     description:
-      "Set up, run, and scale your own Global Capability Centre without the guesswork.",
-    iconName: "Building2",
-    image: "/services/gcc.jpg",
-    imagePosition: "object-[50%_20%]",
+      "Practical security that reduces risk without slowing your business down.",
+    iconName: "ShieldCheck",
+    image: "/services/cyber.jpg",
+    imagePosition: "object-center",
     overview:
-      "We help organisations design, launch, and operate Global Capability Centres and dedicated delivery teams across India and ANZ. From legal setup and workspace planning to hiring, governance, and day-to-day operations, our model gives you full control and transparency from day one.",
+      "Security shouldn't be an afterthought or a blocker to delivery. We help organisations strengthen their defenses with pragmatic planning, continuous risk visibility, identity and cloud hardening, and incident readiness designed for modern teams.",
     capabilities: [
       {
-        title: "GCC Strategy & Location Planning",
+        title: "Security Posture Assessments",
         description:
-          "Assess talent availability, operating models, compliance requirements, and hub selection before you commit.",
+          "Identify vulnerabilities, misconfigurations, and compliance gaps across cloud, network, and apps.",
       },
       {
-        title: "Entity Setup & Infrastructure",
+        title: "Cloud & Identity Hardening",
         description:
-          "Coordinate workspace, IT hardware, network connectivity, and vendor onboarding for a smooth launch.",
+          "Enforce least-privilege access, MFA, network segmentation, and secure baseline configurations.",
       },
       {
-        title: "Dedicated Team Hiring & Onboarding",
+        title: "Monitoring & Risk Response",
         description:
-          "Build engineering, security, and operations pods aligned with your culture, standards, and delivery goals.",
+          "Improve threat detection, alerting hygiene, and documented incident response playbooks.",
       },
       {
-        title: "Operations & Governance",
+        title: "Governance & Compliance Support",
         description:
-          "Ongoing HR coordination, delivery reporting, and scalable management models tailored to your roadmap.",
+          "Prepare policies, controls, and evidence aligned with industry and enterprise expectations.",
       },
     ],
     outcomes: [
-      "Faster time-to-launch with fewer operational bottlenecks",
-      "Transparent operating costs and clear governance",
-      "Teams integrated directly into your engineering workflows",
-      "Flexible Build-Operate-Transfer or managed engagement options",
+      "Clear visibility into your highest-priority security risks",
+      "Hardened environments with minimal friction for teams",
+      "Stronger readiness to respond quickly when incidents occur",
+      "Security practices embedded into everyday engineering",
     ],
     steps: [
       {
         step: "01",
-        title: "Plan & Blueprint",
+        title: "Assess & Prioritise",
         description:
-          "Define team structure, skills, budget, and governance model aligned to your business targets.",
+          "Uncover real exposures and rank remediation steps by business impact.",
       },
       {
         step: "02",
-        title: "Build & Launch",
+        title: "Harden & Protect",
         description:
-          "Stand up infrastructure, hire core leadership and engineers, and establish delivery cadences.",
+          "Implement practical controls across identities, endpoints, cloud, and workflows.",
       },
       {
         step: "03",
-        title: "Operate & Scale",
+        title: "Monitor & Improve",
         description:
-          "Grow capability steadily while maintaining quality, retention, and full operational visibility.",
+          "Review posture continuously as threats, regulations, and systems change.",
       },
     ],
   },
@@ -263,65 +263,7 @@ export const servicesData: ServiceItem[] = [
       },
     ],
   },
-  {
-    slug: "cyber-security",
-    title: "Cyber Security",
-    description:
-      "Practical security that reduces risk without slowing your business down.",
-    iconName: "ShieldCheck",
-    image: "/services/cyber.jpg",
-    imagePosition: "object-center",
-    overview:
-      "Security shouldn't be an afterthought or a blocker to delivery. We help organisations strengthen their defenses with pragmatic planning, continuous risk visibility, identity and cloud hardening, and incident readiness designed for modern teams.",
-    capabilities: [
-      {
-        title: "Security Posture Assessments",
-        description:
-          "Identify vulnerabilities, misconfigurations, and compliance gaps across cloud, network, and apps.",
-      },
-      {
-        title: "Cloud & Identity Hardening",
-        description:
-          "Enforce least-privilege access, MFA, network segmentation, and secure baseline configurations.",
-      },
-      {
-        title: "Monitoring & Risk Response",
-        description:
-          "Improve threat detection, alerting hygiene, and documented incident response playbooks.",
-      },
-      {
-        title: "Governance & Compliance Support",
-        description:
-          "Prepare policies, controls, and evidence aligned with industry and enterprise expectations.",
-      },
-    ],
-    outcomes: [
-      "Clear visibility into your highest-priority security risks",
-      "Hardened environments with minimal friction for teams",
-      "Stronger readiness to respond quickly when incidents occur",
-      "Security practices embedded into everyday engineering",
-    ],
-    steps: [
-      {
-        step: "01",
-        title: "Assess & Prioritise",
-        description:
-          "Uncover real exposures and rank remediation steps by business impact.",
-      },
-      {
-        step: "02",
-        title: "Harden & Protect",
-        description:
-          "Implement practical controls across identities, endpoints, cloud, and workflows.",
-      },
-      {
-        step: "03",
-        title: "Monitor & Improve",
-        description:
-          "Review posture continuously as threats, regulations, and systems change.",
-      },
-    ],
-  },
+  
   {
     slug: "talent-augmentation",
     title: "Talent & Augmentation",

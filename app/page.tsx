@@ -2,19 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  Award,
   Briefcase,
   Building2,
-  Check,
-  ClipboardCheck,
-  Clock3,
-  CloudUpload,
   Compass,
   Cpu,
   Factory,
   Globe,
   GraduationCap,
-  Headset,
   HeartPulse,
   Landmark,
   Layers,
@@ -23,7 +17,6 @@ import {
   Phone,
   Radio,
   Scale,
-  Search,
   ShieldCheck,
   ShoppingBag,
   SlidersHorizontal,
@@ -34,7 +27,7 @@ import {
 import Container from "./components/ui/Container";
 import ContactForm from "./components/ui/ContactForm";
 import ScrollReveal from "./components/ui/ScrollReveal";
-import { servicesData, type ServiceIconName } from "./data/services";
+import type { ServiceIconName } from "./data/services";
 import type { LucideIcon } from "lucide-react";
 
 const serviceIconMap: Record<ServiceIconName, LucideIcon> = {
@@ -47,61 +40,96 @@ const serviceIconMap: Record<ServiceIconName, LucideIcon> = {
   Layers,
 };
 
-const whatWeDoServices = servicesData.map((service) => ({
-  ...service,
-  icon: serviceIconMap[service.iconName],
-}));
+const whatWeDoServices = [
+  {
+    slug: "cyber-security",
+    title: "Cybersecurity Solutions",
+    description:
+      "Protect critical systems, data, and digital assets against evolving cyber threats.",
+    icon: serviceIconMap.ShieldCheck,
+    image: "/services/cyber.jpg",
+    imagePosition: "object-center",
+  },
+  {
+    slug: "strategy-consulting",
+    title: "Security Consulting & Strategy",
+    description:
+      "Build a stronger security roadmap aligned with your business goals and risks.",
+    icon: serviceIconMap.Compass,
+    image: "/services/consulting.jpg",
+    imagePosition: "object-center",
+  },
+  {
+    slug: "ai-automation-data",
+    title: "AI Security & Automation",
+    description:
+      "Use intelligent solutions to improve security operations and accelerate response.",
+    icon: serviceIconMap.Cpu,
+    image: "/services/ai.jpg",
+    imagePosition: "object-center",
+  },
+  {
+    slug: "education-training",
+    title: "Security Training & Awareness",
+    description:
+      "Empower teams with the knowledge to identify and prevent cyber risks.",
+    icon: serviceIconMap.GraduationCap,
+    image: "/services/corporate_training.jpg",
+    imagePosition: "object-[50%_25%]",
+  },
+  {
+    slug: "talent-augmentation",
+    title: "Cybersecurity Talent & Expertise",
+    description:
+      "Access skilled security professionals to strengthen your cybersecurity capabilities.",
+    icon: serviceIconMap.Users,
+    image: "/services/talent.jpg",
+    imagePosition: "object-center",
+  },
+  {
+    slug: "technology-solutions",
+    title: "Secure Technology Solutions",
+    description:
+      "Implement secure technologies that protect and support your digital operations.",
+    icon: serviceIconMap.Layers,
+    image: "/services/technology.jpg",
+    imagePosition: "object-center",
+  },
+];
 
 const reasons = [
   {
-    title: "Consulting-led, delivery-proven",
-    description: "Every strategy is tested against real execution.",
+    title: "Security-first, not security-after",
+    description:
+      "We build protection into every solution from the beginning, not as an afterthought.",
     icon: Target,
   },
   {
-    title: "Security and AI, built in",
-    description: "Not bolted on after the fact.",
+    title: "Expertise backed by execution",
+    description:
+      "Our strategies are designed for real-world implementation, not just recommendations on paper.",
     icon: ShieldCheck,
   },
   {
-    title: "Delivery across time zones",
-    description: "Australia, India, and beyond.",
-    icon: Clock3,
+    title: "Proactive threat thinking",
+    description:
+      "We focus on identifying risks early and strengthening defenses before attacks happen.",
+    icon: ShieldCheck,
   },
   {
-    title: "Vendor-neutral guidance",
-    description: "We recommend what fits, not what sells.",
+    title: "Vendor-neutral security guidance",
+    description:
+      "We recommend the right approach for your business, not the tools we want to sell.",
     icon: Scale,
   },
   {
-    title: "Engagement models that flex",
-    description: "Project, retainer, or embedded team — your call.",
+    title: "Flexible security engagement",
+    description:
+      "From assessments to ongoing support, we adapt our services around your security needs.",
     icon: SlidersHorizontal,
   },
 ];
 
-const companyValues = [
-  {
-    title: "Talent first",
-    description: "Great outcomes start with great people.",
-    icon: Award,
-  },
-  {
-    title: "We own it",
-    description: "We do what we say and stand behind the outcome.",
-    icon: Check,
-  },
-  {
-    title: "One team",
-    description: "Global offices, one mission.",
-    icon: Users,
-  },
-  {
-    title: "Client obsessed",
-    description: "Your experience is part of how we measure success.",
-    icon: MapPin,
-  },
-];
 
 const deliveryHubs = [
   {
@@ -126,52 +154,26 @@ const deliveryHubs = [
 
 const aboutHighlights = [
   {
-    title: "Consulting-led, delivery-proven",
-    description: "Every strategy is tested against real execution.",
+    title: "Cybersecurity by design",
+    description:
+      "Security is integrated from the beginning to create stronger, more resilient digital environments.",
   },
   {
-    title: "Security and AI, built in",
-    description: "Not bolted on after the fact.",
+    title: "Risk-driven security strategies",
+    description:
+      "We focus on identifying, reducing, and managing cyber risks before they impact your business.",
+  },
+  {
+    title: "Protection across every layer",
+    description:
+      "From cloud and infrastructure to applications and data, we secure what powers your organization.",
   },
   {
     title: "Delivery across time zones",
     description: "Australia, India, and beyond.",
   },
-  {
-    title: "Vendor-neutral guidance",
-    description: "We recommend what fits, not what sells.",
-  },
 ];
 
-const processSteps = [
-  {
-    number: "01",
-    title: "Understand",
-    description:
-      "Start with your goals, constraints and existing systems — not a template.",
-    icon: Search,
-  },
-  {
-    number: "02",
-    title: "Architect",
-    description:
-      "Design the technology, security, and people plan together, not in silos.",
-    icon: ClipboardCheck,
-  },
-  {
-    number: "03",
-    title: "Build",
-    description:
-      "Deliver with global teams and frameworks that have shipped before.",
-    icon: CloudUpload,
-  },
-  {
-    number: "04",
-    title: "Scale",
-    description: "Hand off to a managed model that grows as you do.",
-    icon: Headset,
-  },
-];
 
 const industries = [
   {
@@ -224,13 +226,6 @@ const industries = [
   },
 ];
 
-const heroTaglines = [
-  "delivered reliably.",
-  "built to scale.",
-  "secured by design.",
-  "powered by AI.",
-];
-
 export default function Home() {
   return (
     <main>
@@ -251,57 +246,29 @@ export default function Home() {
           />
         </div>
         <Container className="relative z-10">
-          <div className="relative z-10 mx-auto flex max-w-[780px] flex-col items-center text-center">
-            <div className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/[0.18] bg-white/[0.05] py-2 pl-2 pr-4 text-[13.5px] text-[#cfe0ff]">
-              <span className="rounded-full bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] px-2.5 py-1 text-[11px] font-bold tracking-[0.06em] text-white">
-                REPOX
+          <div className="relative z-10 mx-auto flex max-w-[900px] flex-col items-center text-center">
+            
+            <h1 className="max-w-[900px] text-[clamp(24px,4.8vw,54px)] font-semibold leading-[1.12] tracking-[-0.035em] text-white">
+              <span className="block">
+                We{" "}
+                <span className="font-semibold italic">
+                  secure
+                </span>{" "}
+                what your
               </span>
-              <span>REPOX Technology Services</span>
-            </div>
-
-            <h1 className="text-[clamp(34px,4.8vw,60px)] font-extrabold leading-[1.15] tracking-[-0.035em] text-white">
-              <span className="block sm:whitespace-nowrap">
-                Global technology,
-              </span>
-              <span className="mt-1 grid h-[1.25em] overflow-hidden">
-                {heroTaglines.map((phrase, index) => (
-                  <span
-                    key={phrase}
-                    aria-hidden={index > 0 ? true : undefined}
-                    className="hero-rotating-word col-start-1 row-start-1 block bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text pb-1 text-transparent sm:whitespace-nowrap"
-                    style={{ animationDelay: `${index * 3 - 0.9}s` }}
-                  >
-                    {phrase}
-                  </span>
-                ))}
+              <span className="mt-1 block">
+                business{" "}
+                <span className="font-semibold italic">
+                  cannot afford to lose
+                </span>
               </span>
             </h1>
 
             <p className="mx-auto mt-6 max-w-[600px] text-[18px] leading-[1.6] text-[#c3d0ec] sm:text-[19px]">
-              REPOX Technology partners with enterprises and growing businesses
-              to modernise platforms, secure critical systems, and scale
-              delivery teams across time zones.
+              REPOX Technology helps organizations protect critical systems, sensitive data, and digital infrastructure with proactive cybersecurity solutions built to defend against evolving threats.
             </p>
 
-            <div className="mt-8 flex w-full flex-nowrap items-center justify-center gap-3 sm:w-auto">
-              <Link
-                href="/contact"
-                className="group inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] px-4 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-blue-900/30 transition-all hover:-translate-y-0.5 hover:brightness-110 sm:flex-none sm:px-6"
-              >
-                Contact Us
-                {/* <ArrowRight
-                  aria-hidden="true"
-                  size={17}
-                  className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
-                /> */}
-              </Link>
-              <Link
-                href="/#what-we-do"
-                className="inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full border border-white/30 bg-white/[0.04] px-4 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white/[0.12] sm:flex-none sm:px-6"
-              >
-                Services
-              </Link>
-            </div>
+            
           </div>
         </Container>
       </section>
@@ -322,22 +289,16 @@ export default function Home() {
                   aria-hidden="true"
                   className="size-1.5 rounded-full bg-[#22d3ee]"
                 />
-                Who we are
+                About us
               </p>
-              <h2 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-[-0.04em] text-[#0b1b3d] sm:text-5xl">
-                Consulting-led,
-                <br />
-                <span className="bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-transparent">
-                  delivery-backed.
-                </span>
+              <h2 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-[#0b1b3d] sm:text-5xl">
+                Advancing Security In A Connected Era
               </h2>
               <p className="mt-6 max-w-[680px] text-base leading-7 text-[#5b6472] sm:text-lg sm:leading-8">
-                REPOX Technology is a global technology services company built
-                around one idea: strategy only matters if it gets delivered. We
-                pair experienced consultants with engineering teams to help
-                organisations modernise their platforms, adopt AI responsibly,
-                harden their security posture, stand up global capability
-                centres, and grow their teams with confidence.
+                <span className="font-bold bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-transparent">
+                  REPOX Technology
+                </span>{" "}
+                is a cybersecurity-focused company built around one idea: digital innovation can only succeed when security is built into its foundation. We combine cybersecurity expertise, modern technologies, and strategic guidance to help organizations protect critical infrastructure, secure sensitive data, manage cyber risks, and build resilient digital environments with confidence.
               </p>
 
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -346,14 +307,11 @@ export default function Home() {
                     key={title}
                     className="group flex gap-3 rounded-2xl border border-[#e3e8f2] bg-white p-4 shadow-[0_8px_24px_rgba(11,27,61,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_32px_rgba(30,111,234,0.1)]"
                   >
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#eaf3ff] text-[#1e6fea] transition-colors group-hover:bg-[#1e6fea] group-hover:text-white">
-                      <Check aria-hidden="true" size={17} strokeWidth={2.5} />
-                    </span>
                     <div>
-                      <h3 className="text-sm font-bold leading-5 text-[#0b1b3d]">
+                      <h3 className="text-[16px] font-bold leading-6 text-[#0b1b3d]">
                         {title}
                       </h3>
-                      <p className="mt-1 text-sm leading-5 text-[#5b6472]">
+                      <p className="mt-2 text-[15px] leading-6 text-[#5b6472]">
                         {description}
                       </p>
                     </div>
@@ -372,14 +330,7 @@ export default function Home() {
                   className="object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#071330]/85 via-[#071330]/10 to-transparent" />
-                <div className="absolute bottom-6 left-6 max-w-sm rounded-2xl border border-white/15 bg-white/[0.07] p-5 text-white backdrop-blur-md sm:bottom-8 sm:left-8 sm:p-6">
-                  <p className="text-lg font-bold sm:text-xl">
-                    One team, everywhere
-                  </p>
-                  <p className="mt-1 text-sm leading-6 text-[#c3d0ec]">
-                    5,000+ consultants across our delivery network
-                  </p>
-                </div>
+                
               </div>
             </ScrollReveal>
           </div>
@@ -401,16 +352,19 @@ export default function Home() {
               What we do
               <span className="h-px w-7 bg-gradient-to-r from-[#22d3ee] to-[#1e6fea]" />
             </p>
-            <h2 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-[-0.04em] sm:text-5xl">
-              Services built to be used, not just pitched
+            <h2 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-5xl">
+              <span className="block">Designed for security</span>
+              <span className="mt-1 block">Built for business</span>
             </h2>
-            <p className="mt-4 text-base leading-7 text-[#9fb1d6] sm:text-lg">
-              From standing up a delivery centre to defending your systems, each
-              service is designed to plug straight into how you already work.
+            <p className="mt-4 text-base leading-7 text-[#c3d0ec] sm:text-lg">
+              Every service we offer is built on a security-first
+              mindset - from cybersecurity and AI to consulting and technology
+              solutions - helping organizations reduce risk while accelerating
+              digital transformation.
             </p>
           </ScrollReveal>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {whatWeDoServices.map(
               (
                 { slug, title, description, icon: Icon, image, imagePosition },
@@ -461,95 +415,6 @@ export default function Home() {
         </Container>
       </section>
 
-      <section
-        id="how-we-work"
-        className="relative overflow-hidden bg-[#f4f7fd] py-20 sm:py-24 lg:py-28"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-40 top-0 size-[32rem] rounded-full bg-[#1e6fea]/10 blur-3xl"
-        />
-        <Container className="relative">
-          <ScrollReveal className="mx-auto max-w-3xl text-center">
-            <p className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-blue-700 shadow-sm">
-              <span
-                aria-hidden="true"
-                className="size-1.5 rounded-full bg-blue-600"
-              />
-              How we work
-            </p>
-            <h2 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-[-0.04em] text-[#0b1b3d] sm:text-5xl">
-              A process that doesn&apos;t skip steps
-            </h2>
-            <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-              The same four stages, whether it&apos;s a two-week engagement or a
-              multi-year build.
-            </p>
-          </ScrollReveal>
-
-          <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-y-8 sm:grid-cols-2 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-3 lg:gap-y-0 xl:gap-x-0">
-            {processSteps.map(
-              ({ number, title, description, icon: Icon }, index) => {
-                const isAccent = index % 2 === 0;
-
-                return (
-                  <ScrollReveal
-                    key={number}
-                    className="relative flex justify-center"
-                    delay={index * 35}
-                  >
-                    {index < processSteps.length - 1 && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute left-full top-1/2 z-0 hidden h-px w-3 bg-blue-200 lg:block xl:left-[calc(50%_+_8rem)] xl:w-[calc(100%_-_16rem)]"
-                      />
-                    )}
-                    <article
-                      className={`relative z-10 flex aspect-square w-full max-w-[15rem] flex-col items-center justify-center rounded-full border p-5 text-center shadow-[0_14px_36px_rgba(11,27,61,0.1)] transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_22px_48px_rgba(30,111,234,0.18)] sm:max-w-[15rem] xl:max-w-[16rem] ${
-                        isAccent
-                          ? "border-[#1e6fea] bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] text-white"
-                          : "border-blue-100 bg-white text-[#0b1b3d]"
-                      }`}
-                    >
-                      <span
-                        className={`mb-2 flex size-9 items-center justify-center rounded-2xl ${
-                          isAccent
-                            ? "bg-white/10 text-[#8fc8ff]"
-                            : "bg-blue-50 text-blue-700"
-                        }`}
-                      >
-                        <Icon aria-hidden="true" size={17} strokeWidth={1.8} />
-                      </span>
-                      <p
-                        className={`text-[9px] font-bold uppercase tracking-[0.12em] ${
-                          isAccent ? "text-[#8fc8ff]" : "text-blue-700"
-                        }`}
-                      >
-                        Stage {number}
-                      </p>
-                      <h3
-                        className={`mt-1 text-lg font-bold leading-5 sm:text-xl ${
-                          isAccent ? "text-white" : "text-[#0b1b3d]"
-                        }`}
-                      >
-                        {title}
-                      </h3>
-                      <p
-                        className={`mt-1.5 max-w-[12rem] text-sm leading-5 ${
-                          isAccent ? "text-[#d7e5ff]" : "text-slate-600"
-                        }`}
-                      >
-                        {description}
-                      </p>
-                    </article>
-                  </ScrollReveal>
-                );
-              },
-            )}
-          </div>
-        </Container>
-      </section>
-
       <section id="industries" className="bg-[#f4f7fd] py-20 sm:py-24 lg:py-28">
         <Container>
           <ScrollReveal className="mx-auto max-w-3xl text-center">
@@ -560,12 +425,14 @@ export default function Home() {
               />
               Industries we serve
             </p>
-            <h2 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-[-0.04em] text-[#0b1b3d] sm:text-5xl">
-              Domain depth, not just tech skills
+            <h2 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-[#0b1b3d] sm:text-5xl">
+              <span className="block">Different industries</span>
+              <span className="mt-1 block">Different threats</span>
             </h2>
             <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-              We bring context from your sector, not a one-size-fits-all
-              playbook.
+              Cyber risks look different everywhere. Our approach adapts to the
+              unique environments, requirements, and challenges of your
+              business.
             </p>
           </ScrollReveal>
 
@@ -619,7 +486,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <section id="why-repox" className="bg-white py-20 sm:py-24 lg:py-28">
+      <section id="why-repox" className="bg-white py-14 sm:py-16 lg:py-20">
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
             <ScrollReveal>
@@ -630,14 +497,14 @@ export default function Home() {
                 />
                 Why REPOX
               </span>
-              <h2 className="mb-[34px] text-[clamp(30px,3.6vw,46px)] font-bold leading-tight tracking-[-0.04em] text-[#0b1b3d]">
+              <h2 className="mb-[34px] text-[clamp(30px,3.6vw,46px)] font-semibold leading-[1.08] tracking-[-0.035em] text-[#0b1b3d]">
                 What makes us different
               </h2>
               <div className="grid gap-3.5">
                 {reasons.map(({ title, description, icon: Icon }) => (
                   <article
                     key={title}
-                    className="flex gap-[18px] rounded-2xl border border-[#e3e8f2] bg-white px-6 py-[22px] transition-all duration-200 hover:translate-x-1.5 hover:border-[#bcd2fb] hover:shadow-[0_16px_40px_-22px_rgba(30,111,234,0.5)]"
+                    className="flex gap-[18px] rounded-2xl border border-[#e3e8f2] bg-white px-6 py-4 transition-all duration-200 hover:translate-x-1.5 hover:border-[#bcd2fb] hover:shadow-[0_16px_40px_-22px_rgba(30,111,234,0.5)]"
                   >
                     <span className="grid size-[46px] shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#1e6fea] to-[#22d3ee] text-white">
                       <Icon aria-hidden="true" size={22} strokeWidth={1.8} />
@@ -690,172 +557,6 @@ export default function Home() {
         </Container>
       </section>
 
-      <section
-        id="welcome"
-        className="relative overflow-hidden bg-[#071330] py-20 text-white sm:py-24 lg:py-28"
-      >
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(90deg,#071330_30%,rgba(7,19,48,0.55)),linear-gradient(135deg,#0F2A6B,#1E6FEA)]"
-        >
-          <div className="absolute inset-y-0 right-0 w-[55%]">
-            <Image
-              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1400&auto=format&fit=crop"
-              alt=""
-              fill
-              unoptimized
-              sizes="55vw"
-              className="object-cover opacity-45 [mask-image:linear-gradient(90deg,transparent,#000_40%)]"
-            />
-          </div>
-        </div>
-        <Container className="relative">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-[60px]">
-            <ScrollReveal>
-              <span className="mb-[14px] inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-[#22d3ee]">
-                <span
-                  aria-hidden="true"
-                  className="h-0.5 w-7 rounded-full bg-gradient-to-r from-[#1e6fea] to-[#22d3ee]"
-                />
-                REPOX Technology Services
-              </span>
-              <h2 className="text-[clamp(38px,5vw,64px)] font-extrabold leading-[1.1] tracking-[-0.04em] text-white">
-                Welcome to{" "}
-                <span className="bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-transparent">
-                  REPOX Technology
-                </span>
-              </h2>
-              <p className="mt-5 max-w-[540px] text-lg leading-8 text-[#c3d0ec] sm:text-[19px]">
-                A global technology consulting and delivery team, built for
-                organisations that can&apos;t afford to guess.
-              </p>
-            </ScrollReveal>
-            <ScrollReveal className="justify-self-start lg:justify-self-end">
-              <div className="rounded-[22px] bg-white px-8 py-7 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)]">
-                <Image
-                  src="/repox-logo.png"
-                  alt="REPOX Technology logo"
-                  width={872}
-                  height={183}
-                  className="h-auto w-[220px] sm:w-[260px]"
-                />
-              </div>
-            </ScrollReveal>
-          </div>
-        </Container>
-      </section>
-
-      <section id="values" className="bg-white py-20 sm:py-24 lg:py-28">
-        <Container>
-          <ScrollReveal className="mx-auto max-w-[820px] text-center">
-            <h2 className="text-[clamp(30px,3.6vw,46px)] font-bold leading-tight tracking-[-0.04em] text-[#0b1b3d]">
-              Delivering with confidence
-            </h2>
-            <p className="mt-[18px] text-base leading-7 text-[#5b6472] sm:text-[17.5px] sm:leading-8">
-              REPOX Technology is a global technology services firm helping
-              enterprises and growth companies modernise platforms, adopt AI
-              responsibly, and build capability centres that actually work. With
-              consultants spread across Australia and India, we&apos;re a
-              trusted delivery partner for organisations navigating a
-              fast-moving, high-stakes technology landscape.
-            </p>
-            <p className="mt-[18px] text-base leading-7 text-[#5b6472] sm:text-[17.5px] sm:leading-8">
-              From consulting and delivery to security, data, and talent, REPOX
-              Technology brings one team across the whole journey — GCC &amp;
-              Outsourcing, Strategy &amp; Consulting, AI Automation &amp; Data,
-              Education &amp; Training, Cyber Security, Talent &amp;
-              Augmentation, and Technology Solutions.
-            </p>
-          </ScrollReveal>
-
-          <h2 className="mt-[72px] text-center text-[clamp(28px,3vw,38px)] font-bold leading-tight tracking-[-0.04em] text-[#0b1b3d] sm:mt-[90px]">
-            Our values
-          </h2>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
-            {companyValues.map(({ title, description, icon: Icon }, index) => (
-              <ScrollReveal key={title} delay={index * 30} className="h-full">
-                <article className="h-full rounded-[20px] border border-[#e3e8f2] bg-[#f4f7fd] p-7 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_20px_50px_-20px_rgba(11,27,61,0.25)] sm:p-8">
-                  <span className="mb-[22px] grid size-[50px] place-items-center rounded-full border border-[#cfe0ff] bg-white text-[#1e6fea]">
-                    <Icon aria-hidden="true" size={21} strokeWidth={1.8} />
-                  </span>
-                  <div>
-                    <h3 className="mb-2 text-[19px] font-bold leading-7 text-[#0b1b3d]">
-                      {title}
-                    </h3>
-                    <p className="text-[15px] leading-6 text-[#5b6472]">
-                      {description}
-                    </p>
-                  </div>
-                </article>
-              </ScrollReveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="relative isolate overflow-hidden py-20 sm:py-24 lg:py-28">
-        <div aria-hidden="true" className="absolute inset-0 -z-10">
-          <Image
-            src="/global.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#071330]/75 via-[#0f2a6b]/55 to-[#071330]/80" />
-        </div>
-        <Container className="relative z-10">
-          <ScrollReveal className="mb-[46px] text-center">
-            <h2 className="text-[clamp(30px,3.6vw,46px)] font-bold leading-tight tracking-[-0.04em] text-white">
-              A global technology and delivery partner
-            </h2>
-          </ScrollReveal>
-          <div className="grid gap-[22px] md:grid-cols-3">
-            <ScrollReveal delay={0} className="h-full">
-              <article className="h-full rounded-[22px] border border-white/25 bg-white/10 p-8 text-center shadow-[0_20px_50px_-20px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-white/40 hover:bg-white/20 sm:p-[36px_30px]">
-                <span className="mx-auto mb-5 grid size-16 place-items-center rounded-full border border-white/25 bg-white/15 text-white backdrop-blur-sm">
-                  <Users aria-hidden="true" size={25} strokeWidth={1.8} />
-                </span>
-                <h3 className="text-xl font-bold text-cyan-200">
-                  Expertise at scale
-                </h3>
-                <p className="mt-2 text-[15px] leading-6 text-blue-50">
-                  <strong className="text-white">5,000+ consultants</strong>{" "}
-                  delivering across every engagement.
-                </p>
-              </article>
-            </ScrollReveal>
-            <ScrollReveal delay={30} className="h-full">
-              <article className="h-full rounded-[22px] border border-white/25 bg-white/10 p-8 text-center shadow-[0_20px_50px_-20px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-white/40 hover:bg-white/20 sm:p-[36px_30px]">
-                <span className="mx-auto mb-5 grid size-16 place-items-center rounded-full border border-white/25 bg-white/15 text-white backdrop-blur-sm">
-                  <Globe aria-hidden="true" size={25} strokeWidth={1.8} />
-                </span>
-                <h3 className="text-xl font-bold text-cyan-200">
-                  Eyes on delivery, always
-                </h3>
-                <p className="mt-2 text-[15px] leading-6 text-blue-50">
-                  Round-the-clock coverage across our{" "}
-                  <strong className="text-white">6 global hubs</strong>.
-                </p>
-              </article>
-            </ScrollReveal>
-            <ScrollReveal delay={60} className="h-full">
-              <article className="h-full rounded-[22px] border border-white/25 bg-white/10 p-8 text-center shadow-[0_20px_50px_-20px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-white/40 hover:bg-white/20 sm:p-[36px_30px]">
-                <span className="mx-auto mb-5 grid size-16 place-items-center rounded-full border border-white/25 bg-white/15 text-white backdrop-blur-sm">
-                  <Layers aria-hidden="true" size={25} strokeWidth={1.8} />
-                </span>
-                <h3 className="text-xl font-bold text-cyan-200">
-                  Built for global business
-                </h3>
-                <p className="mt-2 text-[15px] leading-6 text-blue-50">
-                  Serving clients across{" "}
-                  <strong className="text-white">30+ countries</strong>.
-                </p>
-              </article>
-            </ScrollReveal>
-          </div>
-        </Container>
-      </section>
 
       <section
         id="presence"
@@ -866,7 +567,7 @@ export default function Home() {
             <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#22d3ee]">
               Global presence
             </span>
-            <h2 className="mt-3 text-[clamp(30px,3.6vw,46px)] font-bold leading-tight tracking-[-0.04em]">
+            <h2 className="mt-3 text-[clamp(30px,3.6vw,46px)] font-semibold leading-[1.08] tracking-[-0.035em]">
               Where we deliver from
             </h2>
             <p className="mt-4 text-base text-[#9fb1d6] sm:text-[17.5px]">
@@ -961,49 +662,6 @@ export default function Home() {
         </Container>
       </section>
 
-      <section className="relative isolate overflow-hidden py-20 text-center text-white sm:py-24 lg:py-28">
-        <div aria-hidden="true" className="absolute inset-0 -z-10">
-          <Image
-            src="/get_started.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0b1b3d]/90 via-[#0f2a6b]/85 to-[#1e6fea]/75" />
-        </div>
-        <div
-          aria-hidden="true"
-          className="absolute left-1/2 top-[-50%] size-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(34,211,238,0.18),transparent)]"
-        />
-        <Container className="relative z-10">
-          <ScrollReveal>
-            <h2 className="text-[clamp(34px,4.4vw,56px)] font-bold leading-tight tracking-[-0.04em]">
-              Ready to move faster?
-            </h2>
-            <p className="mx-auto mt-[18px] mb-[38px] max-w-[600px] text-[18.5px] leading-8 text-[#c3d0ec]">
-              Tell us what you&apos;re building or fixing — we&apos;ll tell you
-              honestly if we&apos;re the right fit.
-            </p>
-            <div className="flex flex-wrap justify-center gap-[14px]">
-              <Link
-                href="tel:+917066266165"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-[#0f2a6b] transition-transform hover:-translate-y-0.5"
-              >
-                <Phone aria-hidden="true" size={18} />
-                Talk to Our Team
-              </Link>
-              <Link
-                href="#what-we-do"
-                className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/[0.04] px-6 py-3.5 font-semibold text-white transition-colors hover:bg-white/[0.12]"
-              >
-                See What We Do
-              </Link>
-            </div>
-          </ScrollReveal>
-        </Container>
-      </section>
-
       <section id="contact" className="bg-white py-20 sm:py-24 lg:py-28">
         <Container>
           <ScrollReveal>
@@ -1016,11 +674,8 @@ export default function Home() {
                   />
                   Get in Touch
                 </p>
-                <h2 className="mt-5 text-3xl font-bold leading-tight tracking-[-0.04em] text-white sm:text-4xl">
-                  Let&apos;s discuss your{" "}
-                  <span className="bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-transparent">
-                    technology goals
-                  </span>
+                <h2 className="mt-5 text-[clamp(30px,3.6vw,46px)] font-semibold leading-[1.08] tracking-[-0.035em] text-white">
+                  Let&apos;s discuss your technology goals
                 </h2>
                 <p className="mt-4 max-w-md text-base leading-7 text-[#c3d0ec]">
                   Talk with our team about your needs and the right next step
@@ -1036,21 +691,7 @@ export default function Home() {
                     "linear-gradient(rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.38)), url('/contact_bg.svg')",
                 }}
               >
-                <div className="flex min-h-32 w-full max-w-[380px] flex-1 items-center gap-2 rounded-2xl border border-white/70 bg-white/85 p-3 shadow-sm transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-md sm:min-h-28 sm:gap-3 sm:p-4">
-                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
-                    <MapPin aria-hidden="true" size={21} />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="whitespace-nowrap bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-base font-bold uppercase text-transparent">
-                      Registered Address
-                    </p>
-                    <address className="mt-1 text-[15px] leading-5 text-slate-700 not-italic">
-                      2088, Ganesh Nagar, Murbad, Thane,
-                      <br />
-                      Maharashtra, India 421401
-                    </address>
-                  </div>
-                </div>
+                
 
                 <div className="flex min-h-28 w-full max-w-[380px] flex-1 items-center gap-2 rounded-2xl border border-white/70 bg-white/85 p-3 shadow-sm transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-md sm:gap-3 sm:p-4">
                   <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
@@ -1078,10 +719,10 @@ export default function Home() {
                       Email
                     </p>
                     <a
-                      href="mailto:info@repoxtechnology.com"
+                      href="mailto:shailesh.padwal@repoxtechnology.com"
                       className="mt-1 inline-block break-all text-[15px] font-medium text-slate-700 hover:text-blue-700"
                     >
-                      info@repoxtechnology.com
+                      shailesh.padwal@repoxtechnology.com
                     </a>
                   </div>
                 </div>

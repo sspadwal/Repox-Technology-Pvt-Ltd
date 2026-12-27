@@ -194,13 +194,13 @@ export default function Footer() {
               
               <a
                 className="flex items-center justify-center gap-2.5 transition-colors hover:text-white sm:justify-start"
-                href="mailto:info@repoxtechnology.com"
+                href="mailto:shailesh.padwal@repoxtechnology.com"
               >
                 <Mail
                   aria-hidden="true"
                   className="size-4 shrink-0 text-[#22d3ee]"
                 />
-                info@repoxtechnology.com
+                shailesh.padwal@repoxtechnology.com
               </a>
               <a
                 className="flex items-center justify-center gap-2.5 transition-colors hover:text-white sm:justify-start"
