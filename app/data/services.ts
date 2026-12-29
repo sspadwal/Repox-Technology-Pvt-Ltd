@@ -32,32 +32,47 @@ export const servicesData: ServiceItem[] = [
     slug: "cyber-security",
     title: "Cyber Security",
     description:
-      "Practical security that reduces risk without slowing your business down.",
+      "Proactive cybersecurity services that protect systems, data, identities, and business operations.",
     iconName: "ShieldCheck",
     image: "/services/cyber.jpg",
     imagePosition: "object-center",
     overview:
-      "Security shouldn't be an afterthought or a blocker to delivery. We help organisations strengthen their defenses with pragmatic planning, continuous risk visibility, identity and cloud hardening, and incident readiness designed for modern teams.",
+      "Cyber threats are becoming more sophisticated, targeting businesses of every size and industry. REPOX Technology helps organizations build stronger cybersecurity foundations through risk assessments, security engineering, cloud protection, identity management, and continuous security improvement.",
     capabilities: [
       {
-        title: "Security Posture Assessments",
+        title: "Security Posture Assessment",
         description:
-          "Identify vulnerabilities, misconfigurations, and compliance gaps across cloud, network, and apps.",
+          "Understand your current security position across infrastructure, applications, cloud environments, and security controls.",
       },
       {
-        title: "Cloud & Identity Hardening",
+        title: "Vulnerability Management",
         description:
-          "Enforce least-privilege access, MFA, network segmentation, and secure baseline configurations.",
+          "Discover, evaluate, and manage security weaknesses before attackers can exploit them.",
       },
       {
-        title: "Monitoring & Risk Response",
+        title: "Cloud Security",
         description:
-          "Improve threat detection, alerting hygiene, and documented incident response playbooks.",
+          "Secure cloud environments with proper configurations, access controls, monitoring, and security best practices.",
       },
       {
-        title: "Governance & Compliance Support",
+        title: "Identity & Access Management",
         description:
-          "Prepare policies, controls, and evidence aligned with industry and enterprise expectations.",
+          "Control who can access critical systems and data through authentication, authorization, and least-privilege principles.",
+      },
+      {
+        title: "Threat Monitoring & Detection",
+        description:
+          "Improve visibility and identify suspicious activities quickly through monitoring and threat detection practices.",
+      },
+      {
+        title: "Incident Response Readiness",
+        description:
+          "Prepare structured response plans, investigation support, and recovery strategies for security incidents.",
+      },
+      {
+        title: "Security Governance & Compliance",
+        description:
+          "Strengthen policies, controls, documentation, and compliance aligned with industry standards.",
       },
     ],
     outcomes: [

@@ -476,19 +476,23 @@ export default function AboutPage() {
               Delivering with confidence
             </h2>
             <p className="mt-[18px] text-base leading-7 text-[#5b6472] sm:text-[17.5px] sm:leading-8">
-              REPOX Technology is a global technology services firm helping
-              enterprises and growth companies modernise platforms, adopt AI
-              responsibly, and build capability centres that actually work. With
-              consultants spread across Australia and India, we&apos;re a
-              trusted delivery partner for organisations navigating a
-              fast-moving, high-stakes technology landscape.
+              <strong>
+                Cybersecurity is more than a service-it&apos;s the foundation
+                behind everything we deliver.
+              </strong>{" "}
+              At REPOX Technology, we help organizations protect critical
+              systems, secure digital assets, and strengthen resilience in an
+              increasingly connected world. Every solution we provide is built
+              with security at its core, enabling businesses to innovate, scale,
+              and transform with confidence.
             </p>
             <p className="mt-[18px] text-base leading-7 text-[#5b6472] sm:text-[17.5px] sm:leading-8">
-              From consulting and delivery to security, data, and talent, REPOX
-              Technology brings one team across the whole journey — GCC &amp;
-              Outsourcing, Strategy &amp; Consulting, AI Automation &amp; Data,
-              Education &amp; Training, Cyber Security, Talent &amp;
-              Augmentation, and Technology Solutions.
+              Beyond cybersecurity, our expertise extends across strategy
+              &amp; consulting, AI automation, technology solutions, education
+              &amp; training, and talent services. Together, these capabilities
+              help organizations solve complex challenges, reduce risk, and
+              build secure, future-ready businesses without compromising
+              innovation.
             </p>
           </ScrollReveal>
 

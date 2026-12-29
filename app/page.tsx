@@ -293,7 +293,11 @@ export default function Home() {
                 About us
               </p>
               <h2 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-[#0b1b3d] sm:text-5xl">
-                Advancing Security In A Connected Era
+                Advancing{" "}
+                <span className="bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-transparent">
+                  Security
+                </span>{" "}
+                In A Connected Era
               </h2>
               <p className="mt-6 max-w-[680px] text-base leading-7 text-[#5b6472] sm:text-lg sm:leading-8">
                 <span className="font-bold bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-transparent">
