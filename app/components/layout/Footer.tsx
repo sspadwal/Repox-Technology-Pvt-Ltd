@@ -29,7 +29,7 @@ const footerSections = [
       ["Home", "/"],
       ["About", "/about"],
       ["Contact", "/contact"],
-      ["Services", "/#what-we-do"],
+      ["Services", "/services"],
       ["Careers", "/careers"],
     ],
   },

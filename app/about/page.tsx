@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Award,
   BriefcaseBusiness,
+  Building2,
   Check,
   ChevronRight,
   ClipboardCheck,
@@ -18,15 +19,46 @@ import {
   MapPin,
   Search,
   ShieldCheck,
+  Users,
   UsersRound,
+  type LucideIcon,
 } from "lucide-react";
 import Container from "../components/ui/Container";
 import ScrollReveal from "../components/ui/ScrollReveal";
+import { servicesData, type ServiceIconName } from "../data/services";
+
+const serviceIconMap: Record<ServiceIconName, LucideIcon> = {
+  Building2,
+  Compass,
+  Cpu,
+  GraduationCap,
+  ShieldCheck,
+  Users,
+  Layers,
+};
 
 export const metadata: Metadata = {
   title: "About REPOX Technology",
   description:
-    "Learn about REPOX Technology, our consulting-led approach, and the people behind our work.",
+    "Learn about REPOX Technology, our security-first consulting and engineering approach, and our delivery hubs across Australia and India.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://repoxtechnology.com/about",
+    title: "About REPOX Technology",
+    description:
+      "Learn about REPOX Technology, our security-first consulting and engineering approach, and our delivery hubs across Australia and India.",
+    images: [{ url: "/team.jpg", alt: "REPOX Technology team" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About REPOX Technology",
+    description:
+      "Security-first consulting and engineering delivery across Australia and India.",
+    images: ["/team.jpg"],
+  },
 };
 
 const companyStats = [
@@ -55,63 +87,6 @@ const aboutHighlights = [
   {
     title: "Delivery across time zones",
     description: "Australia, India, and beyond.",
-  },
-];
-
-const whatWeDoServices = [
-  {
-    slug: "cyber-security",
-    title: "Cybersecurity Solutions",
-    description:
-      "Protect critical systems, data, and digital assets against evolving cyber threats.",
-    icon: ShieldCheck,
-    image: "/services/cyber.jpg",
-    imagePosition: "object-center",
-  },
-  {
-    slug: "strategy-consulting",
-    title: "Security Consulting & Strategy",
-    description:
-      "Build a stronger security roadmap aligned with your business goals and risks.",
-    icon: Compass,
-    image: "/services/consulting.jpg",
-    imagePosition: "object-center",
-  },
-  {
-    slug: "ai-automation-data",
-    title: "AI Security & Automation",
-    description:
-      "Use intelligent solutions to improve security operations and accelerate response.",
-    icon: Cpu,
-    image: "/services/ai.jpg",
-    imagePosition: "object-center",
-  },
-  {
-    slug: "education-training",
-    title: "Security Training & Awareness",
-    description:
-      "Empower teams with the knowledge to identify and prevent cyber risks.",
-    icon: GraduationCap,
-    image: "/services/corporate_training.jpg",
-    imagePosition: "object-[50%_25%]",
-  },
-  {
-    slug: "talent-augmentation",
-    title: "Cybersecurity Talent & Expertise",
-    description:
-      "Access skilled security professionals to strengthen your cybersecurity capabilities.",
-    icon: UsersRound,
-    image: "/services/talent.jpg",
-    imagePosition: "object-center",
-  },
-  {
-    slug: "technology-solutions",
-    title: "Secure Technology Solutions",
-    description:
-      "Implement secure technologies that protect and support your digital operations.",
-    icon: Layers,
-    image: "/services/technology.jpg",
-    imagePosition: "object-center",
   },
 ];
 
@@ -157,7 +132,7 @@ const processSteps = [
     number: "01",
     title: "Understand",
     description:
-      "Start with your goals, constraints and existing systems — not a template.",
+      "Start with your goals, constraints and existing systems - not a template.",
     icon: Search,
   },
   {
@@ -274,9 +249,9 @@ export default function AboutPage() {
                     className="group flex gap-3 rounded-2xl border border-[#e3e8f2] bg-white p-4 shadow-[0_8px_24px_rgba(11,27,61,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_32px_rgba(30,111,234,0.1)]"
                   >
                     <div>
-                      <h3 className="text-[16px] font-bold leading-6 text-[#0b1b3d]">
+                      <h2 className="text-[16px] font-bold leading-6 text-[#0b1b3d]">
                         {title}
-                      </h3>
+                      </h2>
                       <p className="mt-2 text-[15px] leading-6 text-[#5b6472]">
                         {description}
                       </p>
@@ -331,47 +306,61 @@ export default function AboutPage() {
           </ScrollReveal>
 
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {whatWeDoServices.map(
-              ({ slug, title, description, icon: Icon, image, imagePosition }, index) => (
-                <ScrollReveal key={slug} delay={index * 40} className="h-full">
-                  <Link
-                    id={slug}
-                    href={`/services/${slug}`}
-                    className="group relative flex h-full min-h-[400px] scroll-mt-28 flex-col overflow-hidden rounded-[22px] border border-white/15 bg-[#071330] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/30 motion-reduce:transition-none sm:min-h-[420px]"
-                  >
-                    <Image
-                      src={image}
-                      alt={title}
-                      fill
-                      sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
-                      className={`object-cover ${imagePosition} opacity-65 transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none`}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071330]/95 via-[#071330]/45 to-[#071330]/15"
-                    />
-                    <span className="relative z-10 mb-1 grid size-12 shrink-0 place-items-center rounded-2xl border border-white/20 bg-gradient-to-br from-[#1e6fea]/90 to-[#22d3ee]/85 text-white backdrop-blur-sm">
-                      <Icon aria-hidden="true" size={23} strokeWidth={1.8} />
-                    </span>
-                    <div className="relative z-10 mt-auto pt-12">
-                      <h3 className="text-lg font-bold leading-6 text-white">
-                        {title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-6 text-[#dbe7ff]">
-                        {description}
-                      </p>
-                    </div>
-                    <span className="relative z-10 inline-flex items-center gap-2 pt-5 text-sm font-semibold text-[#8fc8ff]">
-                      Explore Services
-                      <ArrowRight
-                        aria-hidden="true"
-                        size={16}
-                        className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
+            {servicesData.map(
+              (
+                {
+                  slug,
+                  homeTitle,
+                  homeDescription,
+                  iconName,
+                  image,
+                  imagePosition,
+                },
+                index,
+              ) => {
+                const Icon = serviceIconMap[iconName];
+
+                return (
+                  <ScrollReveal key={slug} delay={index * 40} className="h-full">
+                    <Link
+                      id={slug}
+                      href={`/services/${slug}`}
+                      className="group relative flex h-full min-h-[400px] scroll-mt-28 flex-col overflow-hidden rounded-[22px] border border-white/15 bg-[#071330] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/30 motion-reduce:transition-none sm:min-h-[420px]"
+                    >
+                      <Image
+                        src={image}
+                        alt={homeTitle}
+                        fill
+                        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+                        className={`object-cover ${imagePosition} opacity-65 transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none`}
                       />
-                    </span>
-                  </Link>
-                </ScrollReveal>
-              ),
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071330]/95 via-[#071330]/45 to-[#071330]/15"
+                      />
+                      <span className="relative z-10 mb-1 grid size-12 shrink-0 place-items-center rounded-2xl border border-white/20 bg-gradient-to-br from-[#1e6fea]/90 to-[#22d3ee]/85 text-white backdrop-blur-sm">
+                        <Icon aria-hidden="true" size={23} strokeWidth={1.8} />
+                      </span>
+                      <div className="relative z-10 mt-auto pt-12">
+                        <h3 className="text-lg font-bold leading-6 text-white">
+                          {homeTitle}
+                        </h3>
+                        <p className="mt-2 text-sm leading-6 text-[#dbe7ff]">
+                          {homeDescription}
+                        </p>
+                      </div>
+                      <span className="relative z-10 inline-flex items-center gap-2 pt-5 text-sm font-semibold text-[#8fc8ff]">
+                        Explore Services
+                        <ArrowRight
+                          aria-hidden="true"
+                          size={16}
+                          className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
+                        />
+                      </span>
+                    </Link>
+                  </ScrollReveal>
+                );
+              },
             )}
           </div>
         </Container>

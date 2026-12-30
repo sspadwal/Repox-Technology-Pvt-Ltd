@@ -22,7 +22,7 @@ const navLinks: Array<{ name: string; href?: string }> = [
 ];
 
 const serviceMenuItems = servicesData.map((service) => ({
-  name: service.title,
+  name: service.homeTitle,
   href: `/services/${service.slug}`,
 }));
 
@@ -146,6 +146,15 @@ export default function Navbar() {
                       id="desktop-services-menu"
                       className="rounded-2xl border border-slate-200/80 bg-white p-2 shadow-xl shadow-slate-900/10"
                     >
+                      <li className="mb-1 border-b border-slate-100 pb-1">
+                        <Link
+                          href="/services"
+                          onClick={() => setServicesOpen(false)}
+                          className="block rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[#1e6fea] hover:bg-[#f4f7fd]"
+                        >
+                          All Services Overview
+                        </Link>
+                      </li>
                       {serviceMenuItems.map((service) => (
                         <li key={service.name}>
                           <Link
@@ -218,6 +227,15 @@ export default function Navbar() {
                       />
                     </summary>
                     <ul className="ml-3 flex flex-col border-l border-blue-100 pl-3">
+                      <li>
+                        <Link
+                          href="/services"
+                          onClick={closeMobileMenu}
+                          className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#1e6fea] hover:bg-[#f4f7fd]"
+                        >
+                          All Services Overview
+                        </Link>
+                      </li>
                       {serviceMenuItems.map((service) => (
                         <li key={service.name}>
                           <Link

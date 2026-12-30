@@ -24,21 +24,20 @@ const siteUrl = "https://repoxtechnology.com";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "REPOX Technology | Global IT Consulting & Delivery",
+    default: "REPOX Technology | Cybersecurity & Global IT Delivery",
     template: "%s | REPOX Technology",
   },
   description:
-    "REPOX Technology partners with enterprises and growing businesses across Australia, India, and worldwide for GCC setup, strategy consulting, AI automation, cyber security, training, and talent augmentation.",
+    "REPOX Technology partners with enterprises and growing businesses across Australia, India, and worldwide for cybersecurity solutions, security consulting, AI security & automation, workforce training, specialized talent, and secure technology platforms.",
   keywords: [
     "REPOX Technology",
+    "cybersecurity solutions",
+    "security consulting",
+    "AI security automation",
+    "security awareness training",
+    "cybersecurity talent augmentation",
+    "secure technology solutions",
     "IT consulting",
-    "GCC setup",
-    "Global Capability Centre",
-    "AI automation",
-    "cyber security",
-    "talent augmentation",
-    "corporate training",
-    "technology solutions",
   ],
   alternates: {
     canonical: "/",
@@ -81,20 +80,45 @@ export const metadata: Metadata = {
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "REPOX Technology",
-  url: siteUrl,
-  logo: `${siteUrl}/repox-logo.png`,
-  email: "info@repoxtechnology.com",
-  telephone: "+91-7066266165",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "2088, Ganesh Nagar, Murbad",
-    addressLocality: "Thane",
-    addressRegion: "Maharashtra",
-    postalCode: "421401",
-    addressCountry: "IN",
-  },
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "REPOX Technology",
+      url: siteUrl,
+      logo: `${siteUrl}/repox-logo.png`,
+      email: "shailesh.padwal@repoxtechnology.com",
+      telephone: "+91-7066266165",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "2088, Ganesh Nagar, Murbad",
+        addressLocality: "Thane",
+        addressRegion: "Maharashtra",
+        postalCode: "421401",
+        addressCountry: "IN",
+      },
+      areaServed: [
+        { "@type": "Country", name: "Australia" },
+        { "@type": "Country", name: "India" },
+        "Worldwide",
+      ],
+      knowsAbout: [
+        "Cybersecurity Solutions",
+        "Security Consulting & Strategy",
+        "AI Security & Automation",
+        "Security Training & Awareness",
+        "Cybersecurity Talent & Expertise",
+        "Secure Technology Solutions",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "REPOX Technology",
+      publisher: { "@id": `${siteUrl}/#organization` },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

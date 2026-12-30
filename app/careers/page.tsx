@@ -14,7 +14,25 @@ import ScrollReveal from "../components/ui/ScrollReveal";
 export const metadata: Metadata = {
   title: "Careers at REPOX Technology",
   description:
-    "Explore career opportunities with REPOX Technology and help deliver meaningful technology solutions.",
+    "Explore cybersecurity and engineering career opportunities with REPOX Technology across Australia and India.",
+  alternates: {
+    canonical: "/careers",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://repoxtechnology.com/careers",
+    title: "Careers at REPOX Technology",
+    description:
+      "Explore cybersecurity and engineering career opportunities with REPOX Technology.",
+    images: [{ url: "/contact.jpg", alt: "Careers at REPOX Technology" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Careers at REPOX Technology",
+    description:
+      "Explore cybersecurity and engineering career opportunities with REPOX Technology.",
+    images: ["/contact.jpg"],
+  },
 };
 
 const openings = [
@@ -68,7 +86,7 @@ export default function CareersPage() {
         <div aria-hidden="true" className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-r from-[#071330]/90 via-[#071330]/75 to-[#071330]/45" />
         </div>
-        <Container className="absolute inset-0 z-10 flex items-center justify-center">
+        <Container className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center">
           <nav aria-label="Breadcrumb">
             <ol className="flex items-center gap-2 text-sm font-semibold">
               <li>
@@ -87,6 +105,9 @@ export default function CareersPage() {
               </li>
             </ol>
           </nav>
+          <h1 className="mt-3 text-[clamp(28px,4vw,44px)] font-extrabold leading-tight tracking-[-0.03em] text-white">
+            Careers at REPOX Technology
+          </h1>
         </Container>
       </section>
 
@@ -150,7 +171,7 @@ export default function CareersPage() {
                       Location and work arrangement to be confirmed
                     </p>
                     <a
-                      href={`mailto:info@repoxtechnology.com?subject=${encodeURIComponent(
+                      href={`mailto:shailesh.padwal@repoxtechnology.com?subject=${encodeURIComponent(
                         `Career inquiry: ${opening.title}`,
                       )}`}
                       className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] px-5 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
@@ -178,7 +199,7 @@ export default function CareersPage() {
               details on hand for future opportunities.
             </p>
             <a
-              href="mailto:info@repoxtechnology.com?subject=Career%20inquiry"
+              href="mailto:shailesh.padwal@repoxtechnology.com?subject=Career%20inquiry"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#0f2a6b] transition-transform hover:-translate-y-0.5"
             >
               <Mail aria-hidden="true" size={17} />

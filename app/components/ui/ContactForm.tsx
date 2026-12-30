@@ -31,7 +31,7 @@ export default function ContactForm() {
       body: `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`,
     });
 
-    window.location.href = `mailto:info@repoxtechnology.com?${query.toString()}`;
+    window.location.href = `mailto:shailesh.padwal@repoxtechnology.com?${query.toString()}`;
   };
 
   return (
@@ -70,7 +70,7 @@ export default function ContactForm() {
       </label>
 
       {error && (
-        <p className="text-sm font-medium text-red-700" role="alert">
+        <p className="text-sm font-medium text-rose-300" role="alert">
           {error}
         </p>
       )}

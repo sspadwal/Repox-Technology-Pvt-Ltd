@@ -9,7 +9,25 @@ import ScrollReveal from "../components/ui/ScrollReveal";
 export const metadata: Metadata = {
   title: "Contact REPOX Technology",
   description:
-    "Contact REPOX Technology to discuss consulting, engineering, security, and delivery needs.",
+    "Contact REPOX Technology to discuss cybersecurity solutions, consulting, AI automation, engineering, and delivery needs across Australia, India, and worldwide.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://repoxtechnology.com/contact",
+    title: "Contact REPOX Technology",
+    description:
+      "Speak with REPOX Technology about cybersecurity, consulting, AI automation, and engineering delivery.",
+    images: [{ url: "/contact.jpg", alt: "Contact REPOX Technology" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact REPOX Technology",
+    description:
+      "Speak with REPOX Technology about cybersecurity, consulting, and delivery.",
+    images: ["/contact.jpg"],
+  },
 };
 
 export default function ContactPage() {
@@ -27,11 +45,14 @@ export default function ContactPage() {
         <div aria-hidden="true" className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-r from-[#071330]/90 via-[#071330]/75 to-[#071330]/45" />
         </div>
-        <Container className="absolute inset-0 z-10 flex items-center justify-center">
+        <Container className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center">
           <nav aria-label="Breadcrumb">
             <ol className="flex items-center gap-2 text-sm font-semibold sm:text-base">
               <li>
-                <Link href="/" className="text-white/75 transition-colors hover:text-white">
+                <Link
+                  href="/"
+                  className="text-white/75 transition-colors hover:text-white"
+                >
                   Home
                 </Link>
               </li>
@@ -51,24 +72,24 @@ export default function ContactPage() {
           <div className="grid overflow-hidden rounded-3xl border border-blue-100 shadow-[0_12px_36px_rgba(37,99,235,0.08)] md:grid-cols-2">
             <ScrollReveal className="h-full">
               <div className="h-full bg-[#071330] p-7 sm:p-10 lg:p-12">
-              <p className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/70 px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
-                <span
-                  aria-hidden="true"
-                  className="size-1.5 rounded-full bg-blue-600"
-                />
-                Get in Touch
-              </p>
-              <h2 className="mt-5 text-[clamp(30px,3.6vw,46px)] font-bold leading-tight tracking-[-0.04em] text-white">
-                Let&apos;s discuss your{" "}
-                <span className="bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-transparent">
-                  technology goals
-                </span>
-              </h2>
-              <p className="mt-4 max-w-md text-base leading-7 text-[#c3d0ec]">
-                Talk with our team about your needs and the right next step for
-                your business.
-              </p>
-              <ContactForm />
+                <p className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/70 px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 rounded-full bg-blue-600"
+                  />
+                  Get in Touch
+                </p>
+                <h2 className="mt-5 text-[clamp(30px,3.6vw,46px)] font-bold leading-tight tracking-[-0.04em] text-white">
+                  Let&apos;s discuss your{" "}
+                  <span className="bg-gradient-to-r from-[#1e6fea] to-[#22d3ee] bg-clip-text text-transparent">
+                    technology goals
+                  </span>
+                </h2>
+                <p className="mt-4 max-w-md text-base leading-7 text-[#c3d0ec]">
+                  Talk with our team about your needs and the right next step
+                  for your business.
+                </p>
+                <ContactForm />
               </div>
             </ScrollReveal>
 
